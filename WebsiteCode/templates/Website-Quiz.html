@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+<!-- Title Page ======================================== -->
+<h1> CS1822 PROJECT WEBSITE </h1>
+<hr>
+    <p>
+        Website for group project in CS1822 Programming Labs
+    </p>
+<hr>
+
+<!-- Timer ======================================== -->
+
+<p id="countdown_timer"> __ </p>
+
+<!-- Question ======================================== -->
+<p id="question_text">
+    Question Here!
+</p>
+
+<!-- Quiz Buttons ======================================== -->
+<p>
+    <button id="green_button"> Green Button </button>
+    <button id="yellow_button" > Yellow Button </button>
+    <button id="red_button" > Red Button </button>
+    <button id="blue_button"> Blue Button </button>
+</p>
+<hr>
+
+<!-- Back to Home Button ======================================== -->
+<p>
+    <a href="/">Back to Home</a>
+</p>
+</body>
+
+<!--  ======================================== -->
+<!-- Scripts ======================================== -->
+<!--  ======================================== -->
+
+<script>
+    // UPDATE QUESTION + BUTTON TEXT  ========================================
+    var Question = 1;
+
+    function getNextQuestion(current_Question){
+        return (++current_Question);
+    }
+
+    function updateQuestionText(next_question){
+        document.getElementById("question_text").textContent = "Question " + next_question;
+    }
+    function updateAnswersText(next_question){
+        document.getElementById("green_button").textContent = "Green Answer " + next_question;
+        document.getElementById("yellow_button").textContent = "Yellow Answer " + next_question;
+        document.getElementById("red_button").textContent = "Red Answer " + next_question;
+        document.getElementById("blue_button").textContent = "Blue Answer " + next_question;
+    }
+
+    function updateQuiz(current_Question){
+        next_question = getNextQuestion(current_Question);
+        updateQuestionText(next_question);
+        updateAnswersText(next_question);
+
+        return next_question;
+    }
+
+    // TIMER  ========================================
+    var time = 5;
+    const timer = ++time;
+
+    setInterval(function() {
+        if (time > 0) {
+                time--;
+                document.getElementById("countdown_timer").textContent = time;
+        }
+        else {
+        // Changes Question and Resets Timer
+        Question = updateQuiz(Question)
+        time = timer;
+        }
+    },1000);
+</script>
