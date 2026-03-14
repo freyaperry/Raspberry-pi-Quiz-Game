@@ -56,7 +56,7 @@
     }
 
     function updateQuiz(current_Question){
-        next_question = getNextQuestion(current_Question);
+        let next_question = getNextQuestion(current_Question);
         updateQuestionText(next_question);
         updateAnswersText(next_question);
 
@@ -64,18 +64,66 @@
     }
 
     // TIMER  ========================================
-    var time = 5;
-    const timer = ++time;
+        // Global Timer Variables
+    var time = 5; // Max duration of timer
+    const TIMER = ++time; // Reset Value
+    var Timer =  null; // Timer object (to keep track 0f the timer)
 
-    setInterval(function() {
-        if (time > 0) {
-                time--;
-                document.getElementById("countdown_timer").textContent = time;
+    function setNewTimer(){
+        console.log("Function runs");
+        // Stops any current Timers and resets values
+        if (Timer != null){
+            console.log("timer exists, clear it");
+            clearInterval(Timer);
+            time = TIMER;
         }
-        else {
-        // Changes Question and Resets Timer
-        Question = updateQuiz(Question)
-        time = timer;
-        }
-    },1000);
+        // Sets a new timer
+        console.log("start new timer");
+        let newTimer = setInterval(function() {
+            if (time > 0) {
+                    time--;
+                    document.getElementById("countdown_timer").textContent = time;
+            }
+            else {
+            // Changes Question and Resets Timer when time elapses
+            Question = updateQuiz(Question);
+            time = TIMER;
+            }
+        },1000);
+        return newTimer;
+    }
+
+    Timer = setNewTimer();
+    console.log("test");
+
+    //ANSWER BUTTONS =================================
+    const greenButton = document.getElementById('green_button');
+    const yellowButton = document.getElementById('yellow_button');
+    const redButton = document.getElementById('red_button');
+    const blueButton = document.getElementById('blue_button');
+
+    greenButton.addEventListener('click', function () {
+            // Changes Question and Resets Timer
+            Question = updateQuiz(Question);
+            Timer = setNewTimer();
+        });
+
+    yellowButton.addEventListener('click', function () {
+            // Changes Question and Resets Timer
+            Question = updateQuiz(Question);
+            Timer = setNewTimer();
+        });
+
+    redButton.addEventListener('click', function () {
+            // Changes Question and Resets Timer
+            Question = updateQuiz(Question);
+            Timer = setNewTimer();
+        });
+
+    blueButton.addEventListener('click', function () {
+            // Changes Question and Resets Timer
+            Question = updateQuiz(Question);
+            Timer = setNewTimer();
+        });
+
 </script>

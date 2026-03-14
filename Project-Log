@@ -20,9 +20,10 @@ Plans :
             - Quiz page with functioning buttons
             - Ability to upload PDF and have the Quiz Page pull Questions and Answers from it.
 
- Contributions / Learnt Stuff
+ Contributions Summary / What you learnt
     - Mahi : Worked on the website, learnt how to create a website and how to add links, colour backgrounds and add
-        internal CSS to a HTML file. Used Flask to run the backend and Javascript to add dynamic elements.
+        internal CSS to a HTML file. Used Flask to run the backend and Javascript to add dynamic elements to the quiz
+        page, including buttons and timers.
 
 Week Beginning 16/03/26 -----------------------------------------------------------------------------------------
 Plans :
