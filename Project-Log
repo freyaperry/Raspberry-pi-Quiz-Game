@@ -1,0 +1,37 @@
+A Text File of each of our progress through the weeks
+
+Week Beginning 02/03/26 -----------------------------------------------------------------------------------------
+Plans :
+    - Planning the project : All
+
+ Contributions / Learnt Stuff
+    - As a group, we worked together to determine a project idea
+    - We planned out what we need to do for the next few weeks
+    - We assigned tasks for each member for next week
+
+
+Week Beginning 09/03/26 -----------------------------------------------------------------------------------------
+Plans :
+    - Hardware : Cyrus and Harjan
+        - Aim:
+    - Software : Mahi and Freya
+        - Aim: To get a website functioning fully. This involves;
+            - A Homepage
+            - Quiz page with functioning buttons
+            - Ability to upload PDF and have the Quiz Page pull Questions and Answers from it.
+
+ Contributions Summary / What you learnt
+    - Mahi : Worked on the website, learnt how to create a website and how to add links, colour backgrounds and add
+        internal CSS to a HTML file. Used Flask to run the backend and Javascript to add dynamic elements to the quiz
+        page, including buttons and timers.
+
+Week Beginning 16/03/26 -----------------------------------------------------------------------------------------
+Plans :
+    - Integrate the Hardware and Software : All
+    - (maybe 2 start working on additional functionality early? decide on week)
+
+Week Beginning 23/03/26 -----------------------------------------------------------------------------------------
+Plans : All 4 working on additional functionality.
+
+Week Beginning 30/03/26 -----------------------------------------------------------------------------------------
+Plans : Prepare to submit
