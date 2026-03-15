@@ -1,0 +1,71 @@
+/* Background ============================ */
+
+body {
+    background-color: lightgrey;
+	font-family:courier;
+}
+
+
+/* Section 1 ============================ */
+/* Timer Style */
+#countdown_timer   {
+	color:gray;
+	font-size:40px;
+	font-family:verdana;
+	text-align:center;
+	border:2px solid gray;
+}
+/* Correct & Incorrect */
+
+/* Section 2 ============================ */
+#question_text {
+    width: 60%;
+    margin: 40px auto;
+    padding: 20px;
+    font-size: 22px;
+    text-align: center;
+    background-color: white;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+
+    /* overflow property */
+    overflow: hidden;
+}
+/* Explanation Style */
+    /*
+        Add Overflow Property
+    */
+
+/* Section 3 ============================ */
+/* Quiz Button Style */
+   .quiz_button {
+    width: 200px;
+    height: 60px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.2s;
+
+    /* overflow property */
+    overflow: hidden;
+}
+
+#green_button {
+    background-color: #2ecc71;
+}
+
+#yellow_button {
+    background-color: #f1c40f;
+}
+
+#red_button {
+    background-color: #e74c3c;
+}
+
+#blue_button {
+    background-color: #3498db;
+}
+
+/* Next Button Style */
