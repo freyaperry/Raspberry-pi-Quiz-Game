@@ -1,31 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
-<body>
-<!-- Title Page ======================================== -->
-<h1> CS1822 PROJECT WEBSITE </h1>
-<hr>
-    <p>
-        Website for group project in CS1822 Programming Labs
-    </p>
-<hr>
 
-<!-- Timer ======================================== -->
+<head>
+     <title>Quiz Page</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Website-Quiz-CSS.css') }}">
+</head>
+
+<body>
+<!-- Title ======================================== -->
+<h1> CS1822 QUIZ PAGE </h1>
+
+<!-- Timer / Correct & Incorrect ======================================== -->
 
 <p id="countdown_timer"> __ </p>
 
-<!-- Question ======================================== -->
-<p id="question_text">
-    Question Here!
-</p>
+<!-- Question / Quiz Buttons ======================================== -->
+<div id="question_section">
+    <p id="question_text">
+        Question Here!
+    </p>
 
-<!-- Quiz Buttons ======================================== -->
-<p>
-    <button id="green_button"> Green Button </button>
-    <button id="yellow_button" > Yellow Button </button>
-    <button id="red_button" > Red Button </button>
-    <button id="blue_button"> Blue Button </button>
-</p>
-<hr>
+    <p>
+        <button id="green_button" class="quiz_button"> Green Button </button>
+        <button id="yellow_button" class="quiz_button"> Yellow Button </button>
+        <button id="red_button" class="quiz_button"> Red Button </button>
+        <button id="blue_button" class="quiz_button"> Blue Button </button>
+    </p>
+</div>
+
+<!-- Explanation / Next Button ======================================== -->
+
+<div id="explanation_section">
+    <p id="explanation_text">This is the explanation for the answer.</p>
+</div>
+
+ <div id="next_section">
+        <button id="next_button">Next Question</button>
+ </div>
+
 
 <!-- Back to Home Button ======================================== -->
 <p>
@@ -37,93 +49,186 @@
 <!-- Scripts ======================================== -->
 <!--  ======================================== -->
 
+<!-- Functions ======================================== -->
 <script>
-    // UPDATE QUESTION + BUTTON TEXT  ========================================
-    var Question = 1;
+    // QUESTION + BUTTON TEXT  ========================================
 
-    function getNextQuestion(current_Question){
-        return (++current_Question);
+    // gets the next question From where questions are stored in an array)
+        function getNextQuestionIndex(questionIndex){
+            return (++questionIndex);
+        }
+
+    // Updates the question Text from where it is stored within the array)
+        function updateQuestionText(questionIndex){
+            questionText.textContent = questions[questionIndex].question;
+        }
+
+    // Updates the corresponding Answer Text from where it is stored within the array)
+        function updateAnswersText(questionIndex){
+            greenButton.textContent = questions[questionIndex].answers[0];
+            yellowButton.textContent = questions[questionIndex].answers[1];
+            redButton.textContent = questions[questionIndex].answers[2];
+            blueButton.textContent = questions[questionIndex].answers[3];
+        }
+
+    // EXPLANATION TEXT  ========================================
+
+    //Updates the corresponding Explanation Text from where it is stored within the array)
+         function updateExplanationText(questionIndex){
+            explanationText.textContent = questions[questionIndex].explanation;
     }
 
-    function updateQuestionText(next_question){
-        document.getElementById("question_text").textContent = "Question " + next_question;
-    }
-    function updateAnswersText(next_question){
-        document.getElementById("green_button").textContent = "Green Answer " + next_question;
-        document.getElementById("yellow_button").textContent = "Yellow Answer " + next_question;
-        document.getElementById("red_button").textContent = "Red Answer " + next_question;
-        document.getElementById("blue_button").textContent = "Blue Answer " + next_question;
+    // UPDATE QUIZ STATE ========================================
+
+    // Updates the quiz Based on Quiz State
+    function updateQuiz(){
+        if (quiz_state === "question") {
+            questionSection.style.display = "block";
+            explanationSection.style.display = "none";
+            nextSection.style.display = "none";
+        }
+        else if (quiz_state === "explanation") {
+            questionSection.style.display = "none";
+            explanationSection.style.display = "block";
+            nextSection.style.display = "block";
+        }
     }
 
-    function updateQuiz(current_Question){
-        let next_question = getNextQuestion(current_Question);
-        updateQuestionText(next_question);
-        updateAnswersText(next_question);
+    // Switch to explanation state (and clear timer)
+    function showExplanation() {
+            quiz_state = "explanation";
+            updateQuiz();
 
-        return next_question;
+            if (Timer !== null) {
+                clearInterval(Timer);
+            }
+    }
+
+    // Switch to Question State
+    function showQuestion() {
+        if (currentQuestionIndex < questions.length) {
+            updateQuestionText(currentQuestionIndex);
+            updateAnswersText(currentQuestionIndex);
+            quiz_state = "question";
+            updateQuiz();
+            setNewTimer();
+            currentQuestionIndex = getNextQuestionIndex(currentQuestionIndex);
+        }
+        else {
+            questionSection.style.display = "none";
+            explanationSection.style.display = "block";
+            nextSection.style.display = "none";
+            explanationText.textContent = "Quiz finished!";
+            countdownTimer.textContent = "0";
+        }
     }
 
     // TIMER  ========================================
-        // Global Timer Variables
-    var time = 5; // Max duration of timer
-    const TIMER = ++time; // Reset Value
-    var Timer =  null; // Timer object (to keep track 0f the timer)
-
     function setNewTimer(){
         console.log("Function runs");
         // Stops any current Timers and resets values
         if (Timer != null){
-            console.log("timer exists, clear it");
             clearInterval(Timer);
-            time = TIMER;
         }
+
         // Sets a new timer
-        console.log("start new timer");
-        let newTimer = setInterval(function() {
-            if (time > 0) {
-                    time--;
-                    document.getElementById("countdown_timer").textContent = time;
-            }
-            else {
-            // Changes Question and Resets Timer when time elapses
-            Question = updateQuiz(Question);
-            time = TIMER;
+        time = TIMER;
+        countdownTimer.textContent = time;
+
+        Timer = setInterval(function() {
+            if (quiz_state === "question") {
+                if (time > 0) {
+                        time--;
+                        countdownTimer.textContent = time;
+                }
+                else {
+                // Changes Quiz State and Resets Timer when time elapses
+                    quiz_state = "explanation";
+                    updateQuiz();
+                    clearInterval(Timer);
+                }
             }
         },1000);
-        return newTimer;
     }
 
     Timer = setNewTimer();
     console.log("test");
 
+</script>
+
+
+<!-- TEMP QUESTIONS ======================================== -->
+<script>
+const questions = [
+            {
+                question: "Question 1",
+                answers: ["Green Answer 1", "Yellow Answer 1", "Red Answer 1", "Blue Answer 1"],
+                explanation: "Explanation for Question 1."
+            },
+            {
+                question: "Question 2",
+                answers: ["Green Answer 2", "Yellow Answer 2", "Red Answer 2", "Blue Answer 2"],
+                explanation: "Explanation for Question 2."
+            },
+            {
+                question: "Question 3",
+                answers: ["Green Answer 3", "Yellow Answer 3", "Red Answer 3", "Blue Answer 3"],
+                explanation: "Explanation for Question 3."
+            }
+        ];
+</script>
+
+
+<!-- Webpage Elements ======================================== -->
+<script>
+    //SECTIONS =================================
+
+        const questionSection = document.getElementById("question_section");
+        const explanationSection = document.getElementById("explanation_section");
+        const nextSection = document.getElementById("next_section");
+
+    //TEXT =================================
+
+        const questionText = document.getElementById("question_text");
+        const explanationText = document.getElementById("explanation_text");
+        const countdownTimer = document.getElementById("countdown_timer");
+
     //ANSWER BUTTONS =================================
-    const greenButton = document.getElementById('green_button');
-    const yellowButton = document.getElementById('yellow_button');
-    const redButton = document.getElementById('red_button');
-    const blueButton = document.getElementById('blue_button');
+        const greenButton = document.getElementById('green_button');
+        const yellowButton = document.getElementById('yellow_button');
+        const redButton = document.getElementById('red_button');
+        const blueButton = document.getElementById('blue_button');
+        const nextButton = document.getElementById('next_button');
 
-    greenButton.addEventListener('click', function () {
-            // Changes Question and Resets Timer
-            Question = updateQuiz(Question);
-            Timer = setNewTimer();
-        });
+        function setUpButtonElements(greenButton,yellowButton,redButton,blueButton,nextButton){
+            // ADD Event Listeners
+            greenButton.addEventListener('click', showExplanation);
+            yellowButton.addEventListener('click', showExplanation);
+            redButton.addEventListener('click', showExplanation);
+            blueButton.addEventListener('click', showExplanation);
+            nextButton.addEventListener('click', showQuestion);
+        }
 
-    yellowButton.addEventListener('click', function () {
-            // Changes Question and Resets Timer
-            Question = updateQuiz(Question);
-            Timer = setNewTimer();
-        });
+</script>
 
-    redButton.addEventListener('click', function () {
-            // Changes Question and Resets Timer
-            Question = updateQuiz(Question);
-            Timer = setNewTimer();
-        });
+<!-- Main ======================================== -->
+<script>
+    // Setup Quiz Variables
 
-    blueButton.addEventListener('click', function () {
-            // Changes Question and Resets Timer
-            Question = updateQuiz(Question);
-            Timer = setNewTimer();
-        });
+        // SETUP Quiz Elements (as required)
+        setUpButtonElements(greenButton,yellowButton,redButton,blueButton,nextButton);
+
+        // SET Timer Variables
+        var time = 5; // Max duration of timer
+        const TIMER = time; // Reset Value
+        var Timer =  null; // Timer object (to keep track of the timer)
+
+        // SET Quiz Variables
+        var currentQuestionIndex = 0;
+        var quiz_state = "question";
+
+        // Start Quiz
+        showQuestion()
+
 
 </script>

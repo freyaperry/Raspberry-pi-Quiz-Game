@@ -4,7 +4,7 @@ from flask import render_template as render
 app = Flask(__name__)
 
 @app.route("/")
-def homepage():
+def homePage():
     return render("Website-Homepage.html")
 
 @app.route("/quizPage")
