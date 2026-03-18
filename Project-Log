@@ -13,7 +13,7 @@ Plans :
 Week Beginning 09/03/26 -----------------------------------------------------------------------------------------
 Plans :
     - Hardware : Cyrus and Harjan
-        - Aim:
+        - Aim: Put together the breadboard interface for answering questions
     - Software : Mahi and Freya
         - Aim: To get a website functioning fully. This involves;
             - A Homepage
@@ -24,6 +24,8 @@ Plans :
     - Mahi : Worked on the website, learnt how to create a website and how to add links, colour backgrounds and add
         internal CSS to a HTML file. Used Flask to run the backend and Javascript to add dynamic elements to the quiz
         page, including buttons and timers.
+    - Cyrus & Harjan: Finished the breadboard, created a test program that verifies the buttons and LEDs are in
+	working order and can be used to interface with future code
 
 Week Beginning 16/03/26 -----------------------------------------------------------------------------------------
 Plans :
