@@ -13,7 +13,7 @@
 <!-- Timer / Correct & Incorrect ======================================== -->
 
 <p id="countdown_timer"> LOADING PAGE </p>
-
+<p id="loading_text"> Testing note: Check Terminal for prompt </p>
 <!-- Question / Quiz Buttons ======================================== -->
 <div id="question_section">
     <p id="question_text">
@@ -51,7 +51,24 @@
 
 <!--  TODO:  Add a script that hides the page, adds loading/ api rate limited page and then shows once ASYNC loaded  -->
 <!--  TODO: Add a script that catches ratelimit errors -->
+<script>
+    // UNLOADS ALL ELEMENTS APART FROM 'LOADING' ELEMENT UPON INITIALISATION
+    function displayLoadingScreen(){
+        questionSection.style.display = "none";
+        explanationSection.style.display = "none";
+        nextSection.style.display = "none";
+        loadingText.style.display = "block";
+    }
 
+    // FUNCTION to load all elements back, and UNLOAD loading screen
+    function removeLoadingScreen(){
+        questionSection.style.display = "block";
+        explanationSection.style.display = "block";
+        nextSection.style.display = "block";
+        loadingText.style.display = "none";
+    }
+
+</script>
 <!-- Functions ======================================== -->
 <script>
     // QUESTION + BUTTON TEXT  ========================================
@@ -167,6 +184,7 @@
         // WAIT for API data
         await setQuiz();
         // Start Quiz
+        removeLoadingScreen();
         showQuestion();
     }
 </script>
@@ -211,6 +229,7 @@
         const questionText = document.getElementById("question_text");
         const explanationText = document.getElementById("explanation_text");
         const countdownTimer = document.getElementById("countdown_timer");
+        const loadingText = document.getElementById("loading_text");
 
     //ANSWER BUTTONS =================================
         const greenButton = document.getElementById('green_button');
@@ -243,5 +262,6 @@
         var quiz_state = "question";
 
         // Start Quiz
+        displayLoadingScreen();
         initQuiz();
 </script>
