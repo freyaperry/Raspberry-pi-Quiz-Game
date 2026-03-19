@@ -47,9 +47,49 @@ Key Features
 - Extensive Ecosystem: Thousands of third-party packages via PyPI for domains like AI, web, and data science.
 - Interpreted & Interactive: Code executes immediately, enabling rapid prototyping.
 """
-
+    bypass = input("Type 'y' to bypass GENAI, anything else to ignore: ")
+    if bypass.lower() == 'y':
+        data = {
+  "questions": [
+    {
+      "answers": [
+        "James Gosling in 1995",
+        "Guido van Rossum in 1991",
+        "Bjarne Stroustrup in 1985",
+        "Dennis Ritchie in 1972"
+      ],
+      "correct": 1,
+      "explanation": "The text states that Python was created by Guido van Rossum and first released in 1991.",
+      "question": "Who is the creator of Python and when was it first released?"
+    },
+    {
+      "answers": [
+        "Using curly braces",
+        "Using semicolons",
+        "Using indentation",
+        "Using parentheses"
+      ],
+      "correct": 2,
+      "explanation": "Python emphasizes readability by using indentation instead of braces to define code blocks.",
+      "question": "How does Python primarily distinguish code blocks to ensure readability?"
+    },
+    {
+      "answers": [
+        "Only procedural programming",
+        "Strictly object-oriented programming",
+        "Procedural, object-oriented, and functional programming",
+        "Only functional programming"
+      ],
+      "correct": 2,
+      "explanation": "The text describes Python as multi-paradigm, supporting procedural, object-oriented, and functional programming.",
+      "question": "According to the text, which programming paradigms does Python support?"
+    }
+  ]
+}
+        return data
     response = client.models.generate_content(
-        model="gemini-3-flash-preview",
+        #model="gemini-3-flash-preview",
+        model="gemini-2.5-flash",
         contents=prompt,
         config = {
             "response_mime_type": "application/json",
