@@ -49,6 +49,9 @@
 <!-- Scripts ======================================== -->
 <!--  ======================================== -->
 
+<!--  TODO:  Add a script that hides the page, adds loading/ api rate limited page and then shows once ASYNC loaded  -->
+<!--  TODO: Add a script that catches ratelimit errors -->
+
 <!-- Functions ======================================== -->
 <script>
     // QUESTION + BUTTON TEXT  ========================================
@@ -80,7 +83,7 @@
 
     // UPDATE QUIZ STATE ========================================
 
-    // Updates the quiz Based on Quiz State
+    // Updates the quiz sections Based on Quiz State
     function updateQuiz(){
         if (quiz_state === "question") {
             questionSection.style.display = "block";
@@ -99,6 +102,7 @@
             updateExplanationText(currentQuestionIndex)
             quiz_state = "explanation";
             updateQuiz();
+            currentQuestionIndex = getNextQuestionIndex(currentQuestionIndex);
 
             if (Timer !== null) {
                 clearInterval(Timer);
@@ -113,14 +117,13 @@
             quiz_state = "question";
             updateQuiz();
             setNewTimer();
-            currentQuestionIndex = getNextQuestionIndex(currentQuestionIndex);
         }
         else {
             questionSection.style.display = "none";
             explanationSection.style.display = "block";
             nextSection.style.display = "none";
             explanationText.textContent = "Quiz finished!";
-            countdownTimer.textContent = "0";
+            countdownTimer.textContent = "END";
         }
     }
 
@@ -145,6 +148,7 @@
                 else {
                 // Changes Quiz State and Resets Timer when time elapses
                     quiz_state = "explanation";
+                    showExplanation();
                     updateQuiz();
                     clearInterval(Timer);
                 }
