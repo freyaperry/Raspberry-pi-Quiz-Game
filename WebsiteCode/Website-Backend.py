@@ -47,6 +47,7 @@ Key Features
 - Extensive Ecosystem: Thousands of third-party packages via PyPI for domains like AI, web, and data science.
 - Interpreted & Interactive: Code executes immediately, enabling rapid prototyping.
 """
+# BYPASS START ===========================================================
     bypass = input("Type 'y' to bypass GENAI, anything else to ignore: ")
     if bypass.lower() == 'y':
         data = {
@@ -87,9 +88,10 @@ Key Features
   ]
 }
         return data
+    # BYPASS END ===========================================================
     response = client.models.generate_content(
-        #model="gemini-3-flash-preview",
-        model="gemini-2.5-flash",
+        model="gemini-3-flash-preview",
+        #model="gemini-2.5-flash", #backup model 1
         contents=prompt,
         config = {
             "response_mime_type": "application/json",

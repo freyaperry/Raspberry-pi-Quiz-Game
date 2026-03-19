@@ -10,6 +10,34 @@
 <!-- Title ======================================== -->
 <h1> CS1822 QUIZ PAGE </h1>
 
+<!-- Settings Page ======================================== -->
+<div id="settings_section">
+    <!-- Number of Questions -->
+    <div id="settings_num_Questions">
+        <!-- Integer Value between 1-20 -->
+        <p> Number of Questions: </p>
+    </div>
+
+    <!-- Timer Length -->
+    <div id="settings_timer_length">
+        <!-- (in seconds) Integer Value between 5-60 -->
+        <p> Number of Questions: </p>
+    </div>
+
+    <!-- File Upload -->
+    <div id="settings_file_upload">
+        <!-- PDF Upload -->
+        <p> Upload PDF Here </p>
+    </div>
+
+    <!-- Model -->
+    <div id="settings_model_selection">
+        <!-- multiselect -->
+        <!-- none / Gemini Flash 3 / gemini 2.5 etc -->
+        <p> Number of Questions: </p>
+    </div>
+</div>
+
 <!-- Timer / Correct & Incorrect ======================================== -->
 
 <p id="countdown_timer"> LOADING PAGE </p>
@@ -61,8 +89,35 @@
 <!-- Scripts ======================================== -->
 <!--  ======================================== -->
 
-<!--  TODO:  Add a script that hides the page, adds loading/ api rate limited page and then shows once ASYNC loaded  -->
 <!--  TODO: Add a script that catches ratelimit errors -->
+
+<!-- SETTINGS PAGE ======================================== -->
+<script>
+    function displaySettingPage(){
+        questionSection.style.display = "none";
+        explanationSection.style.display = "none";
+        nextSection.style.display = "none";
+        resultSection.style.display = "none";
+        loadingText.style.display = "none";
+        settingsSection.style.display = "block";
+    }
+
+    function runSettingPage(){
+
+    }
+
+    function removeSettingPage(){
+        questionSection.style.display = "block";
+        explanationSection.style.display = "block";
+        nextSection.style.display = "block";
+        resultSection.style.display = "block";
+        loadingText.style.display = "block";
+        settingsSection.style.display = "none"
+    }
+
+
+</script>
+
 <script>
     // UNLOADS ALL ELEMENTS APART FROM 'LOADING' ELEMENT UPON INITIALISATION
     function displayLoadingScreen(){
@@ -71,6 +126,7 @@
         nextSection.style.display = "none";
         resultSection.style.display = "none";
         loadingText.style.display = "block";
+        settingsSection.style.display = "none";
     }
 
     // FUNCTION to load all elements back, and UNLOAD loading screen
@@ -249,6 +305,7 @@
         const explanationSection = document.getElementById("explanation_section");
         const nextSection = document.getElementById("next_section");
         const resultSection = document.getElementById("result_section");
+        const settingsSection = document.getElementById("settings_section");
 
     //TEXT =================================
 
@@ -290,6 +347,9 @@
         var quiz_state = "question";
 
         // Start Quiz
+        displaySettingPage();
+        runSettingPage();
+        removeSettingPage();
         displayLoadingScreen();
         initQuiz();
 </script>
