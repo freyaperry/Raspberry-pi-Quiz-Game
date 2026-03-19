@@ -1,6 +1,7 @@
 from flask import Flask
 from flask import jsonify
 from flask import render_template as render
+from flask import request
 import os
 
 app = Flask(__name__)
@@ -103,6 +104,15 @@ Key Features
     print(quiz)
 
     return jsonify(quiz.model_dump())
+
+
+from elevenlabs import ElevenLabs, stream
+ELclient = ElevenLabs(api_key=os.getenv("ELEVENLABS_API_KEY"))
+@app.route("/elevenlabsApi")
+def generateTTS():
+    script = request.args.get("script")
+    audio = ELclient.text_to_speech.stream(text = script, voice_id="JBFqnCBsd6RMkjVDRZzb")
+    stream(audio)
 
 if __name__ == "__main__":
     app.run(debug=True)

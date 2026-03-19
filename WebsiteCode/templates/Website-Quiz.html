@@ -151,6 +151,7 @@
     // Updates the question Text from where it is stored within the array)
         function updateQuestionText(questionIndex){
             questionText.textContent = questions[questionIndex].question;
+            readText(questions[questionIndex].question);
         }
 
     // Updates the corresponding Answer Text from where it is stored within the array)
@@ -166,6 +167,7 @@
     //Updates the corresponding Explanation Text from where it is stored within the array)
          function updateExplanationText(questionIndex){
             explanationText.textContent = questions[questionIndex].explanation;
+            readText(questions[questionIndex].explanation);
     }
 
     // UPDATE QUIZ STATE ========================================
@@ -293,6 +295,14 @@
         console.log("FORMATTED:", questions);
     }
 
+</script>
+
+<!-- Text To Speech ======================================== -->
+<script>
+    async function readText(text)
+    {
+        fetch(`/elevenlabsApi?script=${text}`)
+    }
 </script>
 
 
