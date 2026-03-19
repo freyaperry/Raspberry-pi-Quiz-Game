@@ -12,7 +12,7 @@
 
 <!-- Timer / Correct & Incorrect ======================================== -->
 
-<p id="countdown_timer"> __ </p>
+<p id="countdown_timer"> LOADING PAGE </p>
 
 <!-- Question / Quiz Buttons ======================================== -->
 <div id="question_section">
@@ -96,6 +96,7 @@
 
     // Switch to explanation state (and clear timer)
     function showExplanation() {
+            updateExplanationText(currentQuestionIndex)
             quiz_state = "explanation";
             updateQuiz();
 
@@ -151,14 +152,24 @@
         },1000);
     }
 
-    Timer = setNewTimer();
+    //Timer = setNewTimer();
     console.log("test");
 
+    // INITIALISE QUIZ ========================================
+
+    async function initQuiz(){
+        // SETUP Quiz Elements (as required)
+        setUpButtonElements(greenButton,yellowButton,redButton,blueButton,nextButton);
+        // WAIT for API data
+        await setQuiz();
+        // Start Quiz
+        showQuestion();
+    }
 </script>
 
 
 <!-- TEMP QUESTIONS ======================================== -->
-<script>
+<!-- <script>
 const questions = [
             {
                 question: "Question 1",
@@ -177,6 +188,33 @@ const questions = [
             }
         ];
 </script>
+-->
+
+<script>
+    let questions = [];
+
+    async function getQuiz() {
+        // gets the quiz data from gemini
+        const res = await fetch("/geminiApi");
+        const gemini_data = await res.json();
+        console.log(gemini_data);
+        return gemini_data;
+    }
+
+    // Converts the data given
+    async function setQuiz() {
+        const question_data = await getQuiz();
+        questions =  question_data.questions.map(q => ({
+            question: q.question,
+            answers: q.answers,
+            explanation: q.explanation
+        }));
+
+        console.log("FORMATTED:", questions);
+    }
+
+</script>
+
 
 
 <!-- Webpage Elements ======================================== -->
@@ -214,10 +252,6 @@ const questions = [
 <!-- Main ======================================== -->
 <script>
     // Setup Quiz Variables
-
-        // SETUP Quiz Elements (as required)
-        setUpButtonElements(greenButton,yellowButton,redButton,blueButton,nextButton);
-
         // SET Timer Variables
         var time = 5; // Max duration of timer
         const TIMER = time; // Reset Value
@@ -228,5 +262,5 @@ const questions = [
         var quiz_state = "question";
 
         // Start Quiz
-        showQuestion()
+        initQuiz();
 </script>
