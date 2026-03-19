@@ -33,7 +33,7 @@ class Quiz(BaseModel):
 @app.route("/geminiApi")
 def generateQuiz():
 
-    prompt = """ Extract 5 Quiz Questions from the following text alongside one correct corresponding Quiz answer and 3 incorrect Quiz answers. Provide an explanation of the correct answer.
+    prompt = """ Extract 5 Quiz Questions from the following text alongside one correct corresponding Quiz answer and 3 incorrect Quiz answers. Provide an explanation of the correct answer. Do not use phrases such as "The text states that". 
 
 Python is a high-level, interpreted programming language created by Guido van Rossum and first released in 1991.
 It is widely used for web development, data analysis, machine learning, automation, scientific computing, and
