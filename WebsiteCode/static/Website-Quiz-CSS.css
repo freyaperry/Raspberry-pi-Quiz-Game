@@ -16,7 +16,18 @@ body {
 	border:2px solid gray;
 }
 /* Correct & Incorrect */
-
+.results {
+    font-size:40px;
+    font-family:verdana;
+    text-align:center;
+    border:2px solid gray;
+    }
+#result_correct {
+    color:green;
+}
+#result_incorrect {
+    color:red;
+}
 /* Section 2 ============================ */
 #question_text {
     width: 60%;

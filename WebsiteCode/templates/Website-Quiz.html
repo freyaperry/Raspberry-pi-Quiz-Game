@@ -14,6 +14,18 @@
 
 <p id="countdown_timer"> LOADING PAGE </p>
 <p id="loading_text"> Testing note: Check Terminal for prompt </p>
+
+<div id="result_section">
+    <p id="result_correct" class="results">
+        Correct!
+    </p>
+
+    <p id="result_incorrect" class="results">
+        Incorrect!
+    </p>
+
+</div>
+
 <!-- Question / Quiz Buttons ======================================== -->
 <div id="question_section">
     <p id="question_text">
@@ -57,6 +69,7 @@
         questionSection.style.display = "none";
         explanationSection.style.display = "none";
         nextSection.style.display = "none";
+        resultSection.style.display = "none";
         loadingText.style.display = "block";
     }
 
@@ -65,6 +78,7 @@
         questionSection.style.display = "block";
         explanationSection.style.display = "block";
         nextSection.style.display = "block";
+        resultSection.style.display = "block";
         loadingText.style.display = "none";
     }
 
@@ -104,21 +118,31 @@
     function updateQuiz(){
         if (quiz_state === "question") {
             questionSection.style.display = "block";
+            resultSection.style.display = "none";
             explanationSection.style.display = "none";
             nextSection.style.display = "none";
         }
         else if (quiz_state === "explanation") {
             questionSection.style.display = "none";
+            resultSection.style.display = "block";
             explanationSection.style.display = "block";
             nextSection.style.display = "block";
         }
     }
 
     // Switch to explanation state (and clear timer)
-    function showExplanation() {
+    function showExplanation(button_number) {
             updateExplanationText(currentQuestionIndex)
             quiz_state = "explanation";
             updateQuiz();
+            if (button_number == currentQuestionIndex){
+                correctText.style.display = "block";
+                incorrectText.style.display = "none";
+                }
+            else {
+                correctText.style.display = "none";
+                incorrectText.style.display = "block";
+            }
             currentQuestionIndex = getNextQuestionIndex(currentQuestionIndex);
 
             if (Timer !== null) {
@@ -137,6 +161,7 @@
         }
         else {
             questionSection.style.display = "none";
+            resultSection.style.display = "none";
             explanationSection.style.display = "block";
             nextSection.style.display = "none";
             explanationText.textContent = "Quiz finished!";
@@ -223,6 +248,7 @@
         const questionSection = document.getElementById("question_section");
         const explanationSection = document.getElementById("explanation_section");
         const nextSection = document.getElementById("next_section");
+        const resultSection = document.getElementById("result_section");
 
     //TEXT =================================
 
@@ -230,6 +256,8 @@
         const explanationText = document.getElementById("explanation_text");
         const countdownTimer = document.getElementById("countdown_timer");
         const loadingText = document.getElementById("loading_text");
+        const correctText = document.getElementById("result_correct");
+        const incorrectText = document.getElementById("result_incorrect");
 
     //ANSWER BUTTONS =================================
         const greenButton = document.getElementById('green_button');
@@ -240,10 +268,10 @@
 
         function setUpButtonElements(greenButton,yellowButton,redButton,blueButton,nextButton){
             // ADD Event Listeners
-            greenButton.addEventListener('click', showExplanation);
-            yellowButton.addEventListener('click', showExplanation);
-            redButton.addEventListener('click', showExplanation);
-            blueButton.addEventListener('click', showExplanation);
+            greenButton.addEventListener('click', () => showExplanation(0));
+            yellowButton.addEventListener('click', () => showExplanation(1));
+            redButton.addEventListener('click', () => showExplanation(2));
+            blueButton.addEventListener('click',() => showExplanation(3));
             nextButton.addEventListener('click', showQuestion);
         }
 
