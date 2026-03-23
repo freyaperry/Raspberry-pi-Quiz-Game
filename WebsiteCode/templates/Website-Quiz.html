@@ -64,6 +64,9 @@
 
             <div id="settings_new_set_name">
                 <p> Set a Name for the New set: </p>
+                <form id="upload_set_name">
+                  <input type="text" id="myName" name="myName"><br><br>
+                </form>
             </div>
 
 
@@ -146,6 +149,7 @@
         startQuizButton.addEventListener("click", async function () {
             // Load or generate Questions
             const selectedQuizId = document.getElementById("select_question_set").value;
+            const questionSetName = document.getElementById("myName").value;
             const file = fileInput.files[0];
             const modelSelection = document.getElementById("select_model").value;
 
@@ -167,7 +171,7 @@
             // Load Next Page
             removeSettingPage();
             displayLoadingScreen();
-            await initQuiz(quiz_type,selectedQuizId,modelSelection);
+            await initQuiz(quiz_type,selectedQuizId,modelSelection,questionSetName);
         });
     }
 
@@ -349,13 +353,13 @@
 
     // INITIALISE QUIZ ========================================
 
-    async function initQuiz(quiz_type,selectedQuizId,modelSelection){
+    async function initQuiz(quiz_type,selectedQuizId,modelSelection,questionSetName){
         // SETUP Quiz Elements (as required)
         setUpButtonElements(greenButton,yellowButton,redButton,blueButton,nextButton);
         // WAIT for Quiz data
         var question_data = null
         if (quiz_type == "generated"){
-            question_data = await getQuiz(modelSelection);
+            question_data = await getQuiz(modelSelection,questionSetName);
         }
         else if (quiz_type == "preset"){
             question_data = await loadQuizDB(selectedQuizId);
@@ -370,7 +374,7 @@
 <script>
     let questions = [];
 
-    async function getQuiz(modelSelection) {
+    async function getQuiz(modelSelection,questionSetName) {
         // gets the uploaded file from settings page
         const file = fileInput.files[0];
 
@@ -382,10 +386,9 @@
         // Formats the file for flask.
         const formData = new FormData();
         formData.append("file", file);
+        formData.append("quiz_name", questionSetName);
 
         uploadStatus.textContent = "Uploading..."
-
-        // modelSelection : gemini model selection value
 
         // sends and gets the quiz data from gemini
         const res = await fetch(`/geminiApi/${modelSelection}`,{
@@ -434,7 +437,6 @@
         const settingsSection = document.getElementById("settings_section");
 
     //SETTINGS =================================
-        const uploadForm = document.getElementById("upload_form");
         const uploadStatus = document.getElementById("upload_status");
         const fileInput = document.getElementById("myFile");
         const startQuizButton = document.getElementById("start_quiz_button");

@@ -46,6 +46,10 @@ def generateQuiz(modelSelection):
         return jsonify({"error": "No file uploaded"}), 400
 
     uploaded_file = request.files["file"]
+    quiz_name = request.form.get("quiz_name")
+
+    if not quiz_name:
+        quiz_name = "Untitled Quiz"
 
     if uploaded_file.filename == "":
         return jsonify({"error": "No file uploaded"}), 400
@@ -54,6 +58,7 @@ def generateQuiz(modelSelection):
         return jsonify({"error": "Only PDF files allowed"}), 400
 
     # file is now validated
+
     # temporarily store this on computer so it can be easily used by flask
     with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as temp_file:
         uploaded_file.save(temp_file.name)
@@ -71,52 +76,7 @@ def generateQuiz(modelSelection):
     
     {pdf_text} 
 """
-# BYPASS START ===========================================================
-    bypass = input("Type 'y' to bypass GENAI, anything else to ignore: ")
-    if bypass.lower() == 'y':
-        data = {
-  "questions": [
-    {
-      "answers": [
-        "James Gosling in 1995",
-        "Guido van Rossum in 1991",
-        "Bjarne Stroustrup in 1985",
-        "Dennis Ritchie in 1972"
-      ],
-      "correct": 1,
-      "explanation": "The text states that Python was created by Guido van Rossum and first released in 1991.",
-      "question": "Who is the creator of Python and when was it first released?"
-    },
-    {
-      "answers": [
-        "Using curly braces",
-        "Using semicolons",
-        "Using indentation",
-        "Using parentheses"
-      ],
-      "correct": 2,
-      "explanation": "Python emphasizes readability by using indentation instead of braces to define code blocks.",
-      "question": "How does Python primarily distinguish code blocks to ensure readability?"
-    },
-    {
-      "answers": [
-        "Only procedural programming",
-        "Strictly object-oriented programming",
-        "Procedural, object-oriented, and functional programming",
-        "Only functional programming"
-      ],
-      "correct": 2,
-      "explanation": "The text describes Python as multi-paradigm, supporting procedural, object-oriented, and functional programming.",
-      "question": "According to the text, which programming paradigms does Python support?"
-    }
-  ]
-}
-        save_to_database(data)
-        return data
-    # BYPASS END ===========================================================
     response = client.models.generate_content(
-        #model="gemini-3-flash-preview",
-        #model="gemini-2.5-flash", #backup model 1
         model=modelSelection,
         contents=prompt,
         config = {
@@ -129,7 +89,7 @@ def generateQuiz(modelSelection):
     print(quiz)
 
     # Saves Question set to Database
-    save_to_database(quiz.model_dump())
+    save_to_database(quiz_name,quiz.model_dump())
 
     return jsonify(quiz.model_dump())
 
@@ -160,12 +120,12 @@ def init_database():
     DBcommunications.commit()
     DBcommunications.close()
 
-def save_to_database(quiz_data):
+def save_to_database(quiz_name,quiz_data):
     DBcommunications = get_database()
     DBcommunications.execute(
         "INSERT INTO quizzes (name, data) VALUES (?, ?)",
         (
-            "Generated Quiz",
+            quiz_name,
             json.dumps(quiz_data)
         )
     )
