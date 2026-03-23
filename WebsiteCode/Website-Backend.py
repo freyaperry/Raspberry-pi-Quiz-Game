@@ -97,7 +97,7 @@ from elevenlabs import ElevenLabs, stream
 ELclient = ElevenLabs(api_key=os.getenv("ELEVENLABS_API_KEY"))
 @app.route("/elevenlabsApi")
 def generateTTS():
-    script = request.args.get("script")
+    script = request.args.get("script").replace("%20", " ")
     audio = ELclient.text_to_speech.stream(text=script, voice_id="JBFqnCBsd6RMkjVDRZzb")
     stream(audio)
 
