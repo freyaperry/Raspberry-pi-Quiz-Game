@@ -55,6 +55,11 @@
                 <!-- multiselect -->
                 <!-- none / Gemini Flash 3 / gemini 2.5 etc -->
                 <p> Select Analytic Model: </p>
+                <select id="select_model">
+                <option value="">-----------------------------</option>
+                    <option value="gemini-3-flash-preview">--- gemini 3 flash ---</option>
+                    <option value="gemini-2.5-flash">---"gemini 2.5 flash" ---</option>
+            </select>
             </div>
 
             <div id="settings_new_set_name">
@@ -142,6 +147,7 @@
             // Load or generate Questions
             const selectedQuizId = document.getElementById("select_question_set").value;
             const file = fileInput.files[0];
+            const modelSelection = document.getElementById("select_model").value;
 
                 var quiz_type = ""
 
@@ -161,7 +167,7 @@
             // Load Next Page
             removeSettingPage();
             displayLoadingScreen();
-            await initQuiz(quiz_type,selectedQuizId);
+            await initQuiz(quiz_type,selectedQuizId,modelSelection);
         });
     }
 
@@ -343,13 +349,13 @@
 
     // INITIALISE QUIZ ========================================
 
-    async function initQuiz(quiz_type,selectedQuizId){
+    async function initQuiz(quiz_type,selectedQuizId,modelSelection){
         // SETUP Quiz Elements (as required)
         setUpButtonElements(greenButton,yellowButton,redButton,blueButton,nextButton);
         // WAIT for Quiz data
         var question_data = null
         if (quiz_type == "generated"){
-            question_data = await getQuiz();
+            question_data = await getQuiz(modelSelection);
         }
         else if (quiz_type == "preset"){
             question_data = await loadQuizDB(selectedQuizId);
@@ -364,7 +370,7 @@
 <script>
     let questions = [];
 
-    async function getQuiz() {
+    async function getQuiz(modelSelection) {
         // gets the uploaded file from settings page
         const file = fileInput.files[0];
 
@@ -379,8 +385,10 @@
 
         uploadStatus.textContent = "Uploading..."
 
+        // modelSelection : gemini model selection value
+
         // sends and gets the quiz data from gemini
-        const res = await fetch("/geminiApi",{
+        const res = await fetch(`/geminiApi/${modelSelection}`,{
             method: "POST",
             body: formData
         });
