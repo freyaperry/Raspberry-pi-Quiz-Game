@@ -39,9 +39,8 @@ class Question(BaseModel):
 class Quiz(BaseModel):
     questions: List[Question]
 
-@app.route("/geminiApi",methods=["POST"])
-
-def generateQuiz():
+@app.route("/geminiApi/<string:modelSelection>",methods=["POST"])
+def generateQuiz(modelSelection):
     # file validation
     if "file" not in request.files:
         return jsonify({"error": "No file uploaded"}), 400
@@ -117,7 +116,8 @@ def generateQuiz():
     # BYPASS END ===========================================================
     response = client.models.generate_content(
         #model="gemini-3-flash-preview",
-        model="gemini-2.5-flash", #backup model 1
+        #model="gemini-2.5-flash", #backup model 1
+        model=modelSelection,
         contents=prompt,
         config = {
             "response_mime_type": "application/json",
