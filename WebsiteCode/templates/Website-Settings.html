@@ -9,7 +9,7 @@
 
   <form action="/saveSettings" method="POST">
     <label>Quiz Timer(seconds): </label>
-    <input type="number" name="timer" min="1" max="20" step="1">
+    <input type="number" name="timer" min="1" max="20" step="1" value="{{ timer }}"> <!-- no defult time -->
 
     <br><br>
     <button type ="submit">Save</button>
