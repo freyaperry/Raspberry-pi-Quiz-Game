@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='Website-QuestionSets-CSS.css') }}">
+    <title>Title</title>
+</head>
+<body>
+    <h1> Edit Question sets </h1>
+    <hr>
+
+    <div id="top_bar">
+        <button id="view_all_quiz_button">View All Quizzes</button>
+        <button id="create_quiz_button">Create New Quizzes</button>
+        <button id="sort_quiz_button">Sort Quizzes by...</button>
+        <hr>
+    </div>
+
+    <!-- MAIN PAGE -->
+
+    <div id="quizPanels">
+        <button id="Q1" class="question_Sets" value="database ID">
+            Title 1
+            <br>
+            Number of Qs
+        </button>
+        <button id="Q2" class="question_Sets" value="database ID">
+            Title 2
+            <br>
+            Number of Qs
+        </button>
+        <button id="Q3" class="question_Sets" value="database ID">
+            Title 3
+            <br>
+            Number of Qs
+        </button>
+        <hr>
+    </div>
+
+    <div id="edit_quiz_section">
+        <div>
+            <button id="edit_quiz_button">Edit Quizzes</button>
+            <button>Select Set</button>
+            <button>View All questions in set</button>
+            <button>Change name of the set</button>
+            <button>Merge Set Into...</button>
+            <button>Duplicate Set...</button>
+        </div>
+
+        <div>
+            <button>Edit Question text</button>
+            <button>Edit Options</button>
+            <button>Edit Correct Answer</button>
+            <button>Edit Explanation text</button>
+        </div>
+        <hr>
+    </div>
+
+    <div id="create_quiz_section">
+        <h3>Create Sets [New sets via API]<br></h3>
+        <!-- Set Name -->
+        <div id="settings_new_set_name">
+                <p> Set a Name for the New set: </p>
+                <form id="upload_set_name">
+                  <input type="text" id="myName" name="myName"><br><br>
+                </form>
+        </div>
+
+        <!-- PDF File Upload -->
+         <div id="settings_file_upload">
+                <!-- PDF Upload -->
+                 <p>Click on the "Choose File" button to upload a file:</p>
+
+                <form id="upload_form" enctype="multipart/form-data">
+                  <input type="file" id="myFile" name="file" accept=".pdf">
+                </form>
+
+                <p id="upload_status"></p>
+        </div>
+
+         <!--  Model -->
+        <div id="settings_model_selection">
+            <p> Select Analytic Model: </p>
+            <select id="select_model">
+            <option value="">-----------------------------</option>
+                <option value="gemini-3-flash-preview">--- gemini 3 flash ---</option>
+                <option value="gemini-2.5-flash">---"gemini 2.5 flash" ---</option>
+        </select>
+        </div>
+
+        <br>
+        <br>
+
+        <div id="settings_start_button">
+        <button id="generate_quiz_button">Generate Quiz</button>
+        </div>
+
+    </div>
+
+
+    <!-- Back to Home link ======================================== -->
+    <p>
+        <a href="/">Back to Home</a>
+    </p>
+
+<!--Top Bar Button Functionality. -->
+<script>
+    const viewAllQuizButton = document.getElementById('view_all_quiz_button');
+        viewAllQuizButton.addEventListener('click', () => viewAllQuizzes());
+    const createNewQuizButton = document.getElementById('create_quiz_button');
+        createNewQuizButton.addEventListener('click', () => createNewQuizView());
+</script>
+<!--SECTIONS -->
+<script>
+    const viewAllQuizSection = document.getElementById("quizPanels");
+    const editQuizSection = document.getElementById("edit_quiz_section");
+    const createQuizSection = document.getElementById("create_quiz_section");
+</script>
+
+
+<!-- WHEN a Quiz is selected, SHOWS all Questions-->
+<script>
+    function displayQuizView(){
+        // hides irrelevant elements and shows correct Ones
+            viewAllQuizSection.style.display = "none";
+            editQuizSection.style.display = "block";
+            createQuizSection.style.display = "none";
+
+            // Show Quiz Edit Bar options
+            // Show Quiz Section
+    };
+
+    // gets Quiz and displays all the questions, answers and correct answers
+</script>
+
+<!-- CREATE NEW QUIZ-->
+<script>
+    async function createNewQuizView(){
+        // hides irrelevant elements and shows correct Ones
+            viewAllQuizSection.style.display = "none";
+            editQuizSection.style.display = "none";
+            createQuizSection.style.display = "block";
+    };
+
+    async function generateQuiz(modelSelection,questionSetName) {
+
+        const file = fileInput.files[0];
+
+        // Formats the file for flask.
+        const formData = new FormData();
+        formData.append("file", file);
+        formData.append("quiz_name", questionSetName);
+
+        // sends and gets the quiz data from gemini
+        const res = await fetch(`/geminiApi/${modelSelection}`,{
+            method: "POST",
+            body: formData
+        });
+        console.log("Quiz generated successfully.");
+    };
+    const fileInput = document.getElementById("myFile");
+    const generateNewQuizButton = document.getElementById('generate_quiz_button');
+    generateNewQuizButton.addEventListener("click", async function () {
+            // Generate Questions
+            const section = document.getElementById("create_quiz_section");
+            const questionSetName = document.getElementById("myName").value;
+            const file = fileInput.files[0];
+            const modelSelection = document.getElementById("select_model").value;
+
+            // Check all fields filled.
+            if (!questionSetName){
+                alert("Please name the question set");
+                return;
+            }
+            // generate new quiz
+            else if (!file){
+                alert("Please upload a file");
+                return;
+            }
+            else if (!modelSelection){
+                alert("Please select a model");
+                return;
+            }
+            else {
+                section.innerHTML = "Generating Quiz...";
+                await generateQuiz(modelSelection,questionSetName);
+                section.innerHTML = "Quiz Successfully Generated!...";
+            }
+    });
+</script>
+
+<!-- GETS and DISPLAYS all the quizzes in DATABASE as Clickable Panels-->
+<script>
+
+    async function viewAllQuizzes(){
+        // hides irrelevant elements and shows correct Ones
+            viewAllQuizSection.style.display = "block";
+            editQuizSection.style.display = "none";
+            createQuizSection.style.display = "none";
+
+        await loadAllQuizzes();
+    }
+
+    async function loadAllQuizzes() {
+        // Get all quizzes from database
+        const res = await fetch("/getQuizData");
+        const quizzes_data = await res.json();
+
+        const section = document.getElementById("quizPanels");
+        // clear placeholder buttons
+        section.innerHTML = "";
+
+        //> Create Button Click event.
+
+        // For Quiz in database
+        quizzes_data.forEach(quiz => {
+            //> create Button Panel
+            const panel = document.createElement("button");
+            panel.className = "question_Sets";
+
+            //> Value = Database ID
+            panel.value = quiz.id;
+
+            //> Number of Questions
+            const QuestionNum = 5
+            //> Title
+            panel.textContent = quiz.name  +
+             "\nN.O Questions: " + QuestionNum;
+
+
+
+            section.appendChild(panel);
+        });
+    }
+
+</script>
+<!-- CREATE NEW QUIZZES -->
+<script>
+</script>
+
+<!-- MAIN -->
+<script>
+    window.onload = function() {
+        viewAllQuizzes();
+    };
+</script>
+</body>
+</html>

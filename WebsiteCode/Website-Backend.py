@@ -24,6 +24,10 @@ def homePage():
 def quizPage():
     return render("Website-Quiz.html")
 
+@app.route("/editQuestionSets")
+def editQuestionSets():
+    return render("Website-Edit-Question-Sets.html")
+
 settings = {
     "timer" : 60
 }

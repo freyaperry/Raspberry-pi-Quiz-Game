@@ -35,46 +35,11 @@
             <select id="select_question_set">
                 <option value="">-----------------------------</option>
             </select>
-
-        <h3>OR</h3>
-
-        <h3>Create New Set</h3>
-            <div id="settings_file_upload">
-                <!-- PDF Upload -->
-                <p>Click on the "Choose File" button to upload a file:</p>
-
-                <form id="upload_form" enctype="multipart/form-data">
-                  <input type="file" id="myFile" name="file" accept=".pdf">
-                </form>
-
-                <p id="upload_status"></p>
-            </div>
-
-                <!-- Model -->
-            <div id="settings_model_selection">
-                <!-- multiselect -->
-                <!-- none / Gemini Flash 3 / gemini 2.5 etc -->
-                <p> Select Analytic Model: </p>
-                <select id="select_model">
-                <option value="">-----------------------------</option>
-                    <option value="gemini-3-flash-preview">--- gemini 3 flash ---</option>
-                    <option value="gemini-2.5-flash">---"gemini 2.5 flash" ---</option>
-            </select>
-            </div>
-
-            <div id="settings_new_set_name">
-                <p> Set a Name for the New set: </p>
-                <form id="upload_set_name">
-                  <input type="text" id="myName" name="myName"><br><br>
-                </form>
-            </div>
-
-
     </div>
-
+    <br>
+    <br>
+    <br>
     <div id="settings_start_button">
-        <!-- multiselect -->
-        <!-- none / Gemini Flash 3 / gemini 2.5 etc -->
         <button id="start_quiz_button">Start Quiz</button>
     </div>
 </div>
@@ -131,7 +96,6 @@
 <!-- Scripts ======================================== -->
 <!--  ======================================== -->
 
-<!--  TODO: Add a script that catches ratelimit errors -->
 
 <!-- SETTINGS PAGE ======================================== -->
 <script>
@@ -150,29 +114,17 @@
         startQuizButton.addEventListener("click", async function () {
             // Load or generate Questions
             const selectedQuizId = document.getElementById("select_question_set").value;
-            const questionSetName = document.getElementById("myName").value;
-            const file = fileInput.files[0];
-            const modelSelection = document.getElementById("select_model").value;
-
-                var quiz_type = ""
 
                 // load from database
-                if (selectedQuizId){
-                    quiz_type = "preset";
-                }
-                // generate new quiz
-                else if (file){
-                    quiz_type = "generated";
-                }
-                else {
-                    alert("Please select a quiz or upload a file");
+                if (!selectedQuizId){
+                    alert("Please select a quiz");
                     return;
                 }
 
             // Load Next Page
             removeSettingPage();
             displayLoadingScreen();
-            await initQuiz(quiz_type,selectedQuizId,modelSelection,questionSetName);
+            await initQuiz(selectedQuizId);
         });
     }
 
@@ -355,18 +307,12 @@
 
     // INITIALISE QUIZ ========================================
 
-    async function initQuiz(quiz_type,selectedQuizId,modelSelection,questionSetName){
+    async function initQuiz(selectedQuizId,modelSelection,questionSetName){
         await fetch('/resetQuiz', { method: 'POST' });
         // SETUP Quiz Elements (as required)
         setUpButtonElements(greenButton,yellowButton,redButton,blueButton,nextButton);
         // WAIT for Quiz data
-        var question_data = null
-        if (quiz_type == "generated"){
-            question_data = await getQuiz(modelSelection,questionSetName);
-        }
-        else if (quiz_type == "preset"){
-            question_data = await loadQuizDB(selectedQuizId);
-        }
+        var question_data = await loadQuizDB(selectedQuizId);
         setQuiz(question_data)
         // Start Quiz
         removeLoadingScreen();
@@ -376,33 +322,6 @@
 
 <script>
     let questions = [];
-
-    async function getQuiz(modelSelection,questionSetName) {
-        // gets the uploaded file from settings page
-        const file = fileInput.files[0];
-
-        if (!file) {
-            uploadStatus.textContent = "Please upload a PDF first";
-            return null;
-        }
-
-        // Formats the file for flask.
-        const formData = new FormData();
-        formData.append("file", file);
-        formData.append("quiz_name", questionSetName);
-
-        uploadStatus.textContent = "Uploading..."
-
-        // sends and gets the quiz data from gemini
-        const res = await fetch(`/geminiApi/${modelSelection}`,{
-            method: "POST",
-            body: formData
-        });
-        const gemini_data = await res.json();
-        console.log(gemini_data);
-        uploadStatus.textContent = "Quiz generated successfully.";
-        return gemini_data;
-    }
 
     // Converts the data given
     async function setQuiz(question_data) {
@@ -440,8 +359,6 @@
         const settingsSection = document.getElementById("settings_section");
 
     //SETTINGS =================================
-        const uploadStatus = document.getElementById("upload_status");
-        const fileInput = document.getElementById("myFile");
         const startQuizButton = document.getElementById("start_quiz_button");
 
     //TEXT =================================
@@ -490,7 +407,7 @@ async function sendButtonPress(index) {
 }
 
 
-        
+
 
 </script>
 
@@ -510,3 +427,5 @@ async function sendButtonPress(index) {
         displaySettingPage();
         runSettingPage();
 </script>
+
+</html>
