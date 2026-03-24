@@ -3,6 +3,7 @@ from flask import Flask
 from flask import jsonify
 from flask import request
 from flask import render_template as render
+from flask import redirect
 
 #File Imports
 import os
@@ -23,9 +24,25 @@ def homePage():
 def quizPage():
     return render("Website-Quiz.html")
 
-@app.route("/settings")
+settings = {
+    "timer" : 60
+}
+
+@app.route("/settings",)
 def settingsPage():
     return render("Website-Settings.html")
+@app.route("/saveSettings", methods=["POST"])
+def saveSettings():
+    global settings
+    timer = request.form.get("timer")
+
+    if timer:
+        settings["timer"] = int(timer)
+
+    return redirect("/settings")
+
+
+
 
 # Gemini API
 from google import genai as geminiAI
