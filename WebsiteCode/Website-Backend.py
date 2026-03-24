@@ -23,6 +23,10 @@ def homePage():
 def quizPage():
     return render("Website-Quiz.html")
 
+@app.route("/settings")
+def settingsPage():
+    return render("Website-Settings.html")
+
 # Gemini API
 from google import genai as geminiAI
 from pydantic import BaseModel, Field
