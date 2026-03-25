@@ -1,18 +1,24 @@
-# app.py
 from flask import Flask, request, jsonify, render_template
 import os
-from fake_gpio_controller import button_queue, light_led, turn_off_leds
+import threading
+import time
+
+# NO PI - comment out when on Pi:
+from fake_gpio_controller import light_led, turn_off_leds, get_pressed_button
+# ON PI - uncomment when on Pi:
+# from gpio_controller import light_led, turn_off_leds, get_pressed_button
 
 template_path = os.path.join(os.path.dirname(__file__), "..", "WebsiteCode", "templates")
 static_path = os.path.join(os.path.dirname(__file__), "..", "WebsiteCode", "static")
 
 app = Flask(__name__, template_folder=template_path, static_folder=static_path)
 
-# --- Quiz state lives here, in Flask's process ---
+# --- Quiz state ---
 quiz_state = {
     "current_index": 0,
     "waiting_for_answer": False,
-    "last_result": None
+    "last_result": None,
+    "physical_press": None
 }
 
 questions = [
@@ -30,6 +36,41 @@ questions = [
     }
 ]
 
+# --- Shared logic for both website and physical buttons ---
+def handle_button_press(button):
+    color_map = ["green", "yellow", "red", "blue"]
+    idx = quiz_state["current_index"]
+
+    if idx < len(questions):
+        correct_index = questions[idx]["correct"]
+        pressed_index = color_map.index(button) if button in color_map else -1
+        is_correct = pressed_index == correct_index
+        correct_color = color_map[correct_index]
+
+        if is_correct:
+            print(f"[RESULT] CORRECT!")
+            light_led(button)
+        else:
+            print(f"[RESULT] WRONG — correct answer was {correct_color}")
+            light_led(correct_color)
+
+        # Turn off LED after 3 seconds in background
+        def delayed_off():
+            time.sleep(3)
+            turn_off_leds()
+            print("[LED] All OFF")
+        threading.Thread(target=delayed_off, daemon=True).start()
+
+        quiz_state["last_result"] = {
+            "button": button,
+            "correct": is_correct,
+            "question_index": idx
+        }
+        quiz_state["current_index"] += 1
+
+    return quiz_state["last_result"]
+
+# --- Routes ---
 @app.route("/")
 def home():
     return render_template("Website-Homepage.html")
@@ -46,35 +87,44 @@ def get_quiz_data():
 def get_quiz(quiz_id):
     return jsonify({"questions": questions})
 
-# Browser button press → goes into shared queue AND prints to terminal
 @app.route("/press", methods=["POST"])
 def press():
     data = request.get_json()
     button = data.get("button")
+    print(f"[WEBSITE BUTTON PRESSED] {button}")
+    result = handle_button_press(button)
+    return jsonify({"status": "ok", "result": result})
 
-    print(f"[BUTTON PRESSED] {button}")  # ← you should now see this in terminal
+@app.route("/getLatestPress")
+def get_latest_press():
+    return jsonify({"last_press": quiz_state["last_result"]})
 
-    color_map = ["green", "yellow", "red", "blue"]
-    idx = quiz_state["current_index"]
+# NEW: resets quiz state when a new quiz starts
+@app.route("/resetQuiz", methods=["POST"])
+def reset_quiz():
+    quiz_state["current_index"] = 0
+    quiz_state["last_result"] = None
+    quiz_state["physical_press"] = None
+    print("[QUIZ RESET]")
+    return jsonify({"status": "ok"})
 
-    if idx < len(questions):
-        correct_index = questions[idx]["correct"]
-        pressed_index = color_map.index(button) if button in color_map else -1
-        is_correct = pressed_index == correct_index
+@app.route("/elevenlabsApi")
+def elevenlabs():
+    return jsonify({"status": "not implemented"})
 
-        print(f"[RESULT] {'CORRECT' if is_correct else 'WRONG'} — expected index {correct_index}, got {button}")
+# --- Physical button thread (Pi only) ---
+def gpio_loop():
+    while True:
+        pressed = get_pressed_button()
+        if pressed:
+            print(f"[PHYSICAL BUTTON PRESSED] {pressed}")
+            handle_button_press(pressed)
+            quiz_state["physical_press"] = pressed
+        time.sleep(0.1)
 
-        light_led(button)
-        quiz_state["last_result"] = {
-            "button": button,
-            "correct": is_correct,
-            "question_index": idx
-        }
-        quiz_state["current_index"] += 1
-
-    return jsonify({"status": "ok", "result": quiz_state["last_result"]})
+# Start GPIO thread
+thread = threading.Thread(target=gpio_loop, daemon=True)
+thread.start()
 
 if __name__ == "__main__":
     app.run(debug=True)
-
-
