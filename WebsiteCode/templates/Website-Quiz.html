@@ -3,7 +3,7 @@
 
 <head>
      <title>Quiz Page</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='Website-Quiz-CSS.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='Website-Quiz-CSS.css') }}">
 </head>
 
 <body>
@@ -124,6 +124,7 @@
 <p>
     <a href="/">Back to Home</a>
 </p>
+
 </body>
 
 <!--  ======================================== -->
@@ -302,6 +303,7 @@
 
     // Switch to Question State
     function showQuestion() {
+        answerGiven = false;
         if (currentQuestionIndex < questions.length) {
             updateQuestionText(currentQuestionIndex);
             updateAnswersText(currentQuestionIndex);
@@ -354,6 +356,7 @@
     // INITIALISE QUIZ ========================================
 
     async function initQuiz(quiz_type,selectedQuizId,modelSelection,questionSetName){
+        await fetch('/resetQuiz', { method: 'POST' });
         // SETUP Quiz Elements (as required)
         setUpButtonElements(greenButton,yellowButton,redButton,blueButton,nextButton);
         // WAIT for Quiz data
@@ -457,14 +460,37 @@
         const blueButton = document.getElementById('blue_button');
         const nextButton = document.getElementById('next_button');
 
-        function setUpButtonElements(greenButton,yellowButton,redButton,blueButton,nextButton){
-            // ADD Event Listeners
-            greenButton.addEventListener('click', () => showExplanation(0));
-            yellowButton.addEventListener('click', () => showExplanation(1));
-            redButton.addEventListener('click', () => showExplanation(2));
-            blueButton.addEventListener('click',() => showExplanation(3));
-            nextButton.addEventListener('click', showQuestion);
-        }
+       function setUpButtonElements(greenButton, yellowButton, redButton, blueButton, nextButton) {
+    const colors = ['green', 'yellow', 'red', 'blue'];
+
+    greenButton.addEventListener('click', () => sendButtonPress(0));
+    yellowButton.addEventListener('click', () => sendButtonPress(1));
+    redButton.addEventListener('click', () => sendButtonPress(2));
+    blueButton.addEventListener('click', () => sendButtonPress(3));
+
+    nextButton.addEventListener('click', showQuestion);
+}
+
+let answerGiven = false;
+
+async function sendButtonPress(index) {
+    if (answerGiven) return;  // ignore if already answered
+    answerGiven = true;       // lock it
+
+    const colors = ['green', 'yellow', 'red', 'blue'];
+    const color = colors[index];
+
+    await fetch('/press', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ button: color })
+    });
+
+    showExplanation(index);
+}
+
+
+        
 
 </script>
 
