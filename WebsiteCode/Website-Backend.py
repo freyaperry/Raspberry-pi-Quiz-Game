@@ -30,7 +30,8 @@ settings = {
 
 @app.route("/settings",)
 def settingsPage():
-    return render("Website-Settings.html")
+    return render("Website-Settings.html", timer=settings["timer"])
+
 @app.route("/saveSettings", methods=["POST"])
 def saveSettings():
     global settings
