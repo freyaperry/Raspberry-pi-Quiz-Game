@@ -54,7 +54,11 @@ from google import genai as geminiAI
 from pydantic import BaseModel, Field
 from typing import List
 
-client = geminiAI.Client(api_key=os.getenv("GEMINI_API_KEY"))
+try:
+    client = geminiAI.Client(api_key=os.getenv("GEMINI_API_KEY"))
+except:
+    print("Please Configure a Gemini API Key")
+
 
 class Question(BaseModel):
     question: str = Field(description="The question being asked")
