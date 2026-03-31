@@ -1,4 +1,4 @@
-Guide of how each of the relevent induvidual pages interact with eachother:
+Guide of how each of the relevent induvidual pages directly interact with eachother:
 
 1. QuestionFiles:
     a. 10.000vragen.txt - page to pull questions from using an api
@@ -10,12 +10,12 @@ Guide of how each of the relevent induvidual pages interact with eachother:
     d. testOptionButtons.py - testing the hardware works, buttons and LEDs are responsive (some other files demonstrate this as well, therefore will not be discussed. gpio_controller, game, main?)
 
 3. static:
-    a. Website-Quiz-CSS.css - The CSS of the website, connected to Website-Quiz via flask
+    a. Website-Quiz-CSS.css - the CSS of the website, connected to Website-Quiz via flask
 
 4. templates:
-    a. Website-Homepage.html - Homepage of website, rendered by flask, connected to Website-Quiz and Settings
-    b. Website-Quiz.html
-    c. Website-Settings.html
+    a. Website-Homepage.html - homepage of website, rendered by flask, connected to Website-Quiz and Website-Settings
+    b. Website-Quiz.html -
+    c. Website-Settings.html - settings page, connected to app.py and Website-Homepage
 
 5. Website-Backend.py
 
