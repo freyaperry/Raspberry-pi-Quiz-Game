@@ -14,7 +14,7 @@ Guide of how each of the relevent induvidual pages directly interact with eachot
 
 4. templates:
     a. Website-Homepage.html - homepage of website, rendered by flask, connected to Website-Quiz and Website-Settings
-    b. Website-Quiz.html -
+    b. Website-Quiz.html - quiz page, connected to Website-Quiz-CSS for styling, app for button connections, Website-Settings
     c. Website-Settings.html - settings page, connected to app.py and Website-Homepage
 
 5. Website-Backend.py
