@@ -5,7 +5,7 @@ Guide of how each of the relevent induvidual pages directly interact with eachot
 
 2. RaspberryPiCode:
     a. app.py - handle_button_press() and quiz_state are a shared bridge that connect the hardware with the website. connected to Website-Quiz and Website-Homepage
-    b. fake_gpio_controller.py - used for the testing of hardware so that it can be used with a computer, not just the raspberry pi
+    b. fake_gpio_controller.py - used for the testing of hardware so that it can be used with a computer, not just the raspberry pi. note, works with gpio_controller / built off back of
     c. main.py - used for testing, before app.py, for working on our logic
     d. testOptionButtons.py - testing the hardware works, buttons and LEDs are responsive (some other files demonstrate this as well, therefore will not be discussed. gpio_controller, game, main?)
 
@@ -14,10 +14,10 @@ Guide of how each of the relevent induvidual pages directly interact with eachot
 
 4. templates:
     a. Website-Homepage.html - homepage of website, rendered by flask, connected to Website-Quiz and Website-Settings
-    b. Website-Quiz.html - quiz page, connected to Website-Quiz-CSS for styling, app for button connections, Website-Settings
+    b. Website-Quiz.html - quiz page, connected to Website-Quiz-CSS for styling, app for button connections, Website-Settings and Website-Homepage
     c. Website-Settings.html - settings page, connected to app.py and Website-Homepage
 
-5. Website-Backend.py
+5. Website-Backend.py - python that responsible for connecting all the hardware and software together, connected to Website-Homepage, Website-Quiz, Website-Settings, gpio-controller and game.py
 
 
 
