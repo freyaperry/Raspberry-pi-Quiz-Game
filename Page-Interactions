@@ -1,0 +1,26 @@
+Guide of how each of the relevent induvidual pages interact with eachother:
+
+1. QuestionFiles:
+    a. 10.000vragen.txt - page to pull questions from using an api
+
+2. RaspberryPiCode:
+    a. app.py - handle_button_press() and quiz_state are a shared bridge that connect the hardware with the website. connected to Website-Quiz and Website-Homepage
+    b. fake_gpio_controller.py - used for the testing of hardware so that it can be used with a computer, not just the raspberry pi
+    c. main.py - used for testing, before app.py, for working on our logic
+    d. testOptionButtons.py - testing the hardware works, buttons and LEDs are responsive (some other files demonstrate this as well, therefore will not be discussed. gpio_controller, game, main?)
+
+3. static:
+    a. Website-Quiz-CSS.css - The CSS of the website, connected to Website-Quiz via flask
+
+4. templates:
+    a. Website-Homepage.html - Homepage of website, rendered by flask, connected to Website-Quiz and Settings
+    b. Website-Quiz.html
+    c. Website-Settings.html
+
+5. Website-Backend.py
+
+
+
+
+EVERYTHING IN BIN USED?? e.g activate.csh, pip, tqdm...
+2.
