@@ -19,6 +19,7 @@ quiz_state = {
     "waiting_for_answer": False,
     "last_result": None,
     "physical_press": None
+    "timer": 5
 }
 
 questions = [
@@ -111,6 +112,16 @@ def reset_quiz():
 @app.route("/elevenlabsApi")
 def elevenlabs():
     return jsonify({"status": "not implemented"})
+
+@app.route("/settingsPage")
+def settings():
+    return render_template("Website-Settings.html", timer=quiz_state["timer"])
+
+@app.route("/saveSettings", methods=["POST"])
+def save_settings():
+    quiz_state["timer"] = int(request.form.get("timer", 5)) #,5?
+    print(f"[SETTINGS] Timer set to {quiz_state['timer']}")
+    return redirect("/settingsPage")
 
 # --- Physical button thread (Pi only) ---
 def gpio_loop():
