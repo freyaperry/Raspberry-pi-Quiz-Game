@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify, render_template
+from flask import Flask, request, jsonify, render_template, redirect, session
 import os
 import threading
 import time
@@ -18,7 +18,8 @@ quiz_state = {
     "current_index": 0,
     "waiting_for_answer": False,
     "last_result": None,
-    "physical_press": None
+    "physical_press": None,
+    "timer": 5
 }
 
 questions = [
@@ -77,7 +78,7 @@ def home():
 
 @app.route("/quizPage")
 def quiz():
-    return render_template("Website-Quiz.html")
+    return render_template("Website-Quiz.html", timer=quiz_state["timer"])
 
 @app.route("/getQuizData")
 def get_quiz_data():
@@ -99,6 +100,10 @@ def press():
 def get_latest_press():
     return jsonify({"last_press": quiz_state["last_result"]})
 
+@app.route("/getTimer")
+def get_timer():
+    return jsonify({"timer": quiz_state["timer"]})
+
 # NEW: resets quiz state when a new quiz starts
 @app.route("/resetQuiz", methods=["POST"])
 def reset_quiz():
@@ -111,6 +116,20 @@ def reset_quiz():
 @app.route("/elevenlabsApi")
 def elevenlabs():
     return jsonify({"status": "not implemented"})
+
+@app.route("/settingsPage")
+def settings():
+    return render_template("Website-Settings.html", timer=quiz_state["timer"])
+
+@app.route("/saveSettings", methods=["POST"])
+def save_settings():
+    quiz_state["timer"] = int(request.form.get("timer", 5)) #,5?
+    print(f"[SETTINGS] Timer set to {quiz_state['timer']}") #timer?
+    return redirect("/quizPage")
+
+
+
+
 
 # --- Physical button thread (Pi only) ---
 def gpio_loop():
