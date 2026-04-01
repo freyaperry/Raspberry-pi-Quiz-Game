@@ -123,6 +123,10 @@ def save_settings():
     print(f"[SETTINGS] Timer set to {quiz_state['timer']}")
     return redirect("/settingsPage")
 
+@app.route("/getTimer")
+def get_timer():
+    return jsonify({"timer": quiz_state["timer"]})
+
 # --- Physical button thread (Pi only) ---
 def gpio_loop():
     while True:
