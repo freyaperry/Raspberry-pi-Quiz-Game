@@ -70,8 +70,8 @@ class Question(BaseModel):
 class Quiz(BaseModel):
     questions: List[Question]
 
-@app.route("/geminiApi/<string:modelSelection>",methods=["POST"])
-def generateQuiz(modelSelection):
+@app.route("/geminiApi/<string:modelSelection>/<int:numberOfQuestions>",methods=["POST"])
+def generateQuiz(modelSelection,numberOfQuestions):
     # file validation
     if "file" not in request.files:
         return jsonify({"error": "No file uploaded"}), 400
@@ -98,7 +98,7 @@ def generateQuiz(modelSelection):
 
     print("PDF TEXT")
 
-    prompt = f""" Extract 5 Quiz Questions from the following text alongside one correct corresponding Quiz answer and 3 incorrect Quiz answers. Provide an explanation of the correct answer. 
+    prompt = f""" Extract {numberOfQuestions} Quiz Questions from the following text alongside one correct corresponding Quiz answer and 3 incorrect Quiz answers. Provide an explanation of the correct answer. 
     Do not use phrases such as "The text states that".
     
     {pdf_text} 

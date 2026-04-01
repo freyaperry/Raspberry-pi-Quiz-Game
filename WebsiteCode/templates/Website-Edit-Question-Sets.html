@@ -72,6 +72,14 @@
                 </form>
         </div>
 
+        <div id="settings_number_of_questions">
+                <p> How Many Questions would you like to generate?: </p>
+                <form id="upload_set_Q_num">
+                  <input type="text" id="amountOfQuestions" name="amountOfQuestions"
+                         type="number" step="1" min="0" max="120"><br><br>
+                </form>
+        </div>
+
         <!-- PDF File Upload -->
          <div id="settings_file_upload">
                 <!-- PDF Upload -->
@@ -187,7 +195,7 @@
             createQuizSection.style.display = "block";
     };
 
-    async function generateQuiz(modelSelection,questionSetName) {
+    async function generateQuiz(modelSelection,numberOfQuestions,questionSetName) {
 
         const file = fileInput.files[0];
 
@@ -197,7 +205,7 @@
         formData.append("quiz_name", questionSetName);
 
         // sends and gets the quiz data from gemini
-        const res = await fetch(`/geminiApi/${modelSelection}`,{
+        const res = await fetch(`/geminiApi/${modelSelection}/${numberOfQuestions}`,{
             method: "POST",
             body: formData
         });
@@ -209,6 +217,7 @@
             // Generate Questions
             const section = document.getElementById("create_quiz_section");
             const questionSetName = document.getElementById("myName").value;
+            const numberOfQuestions = document.getElementById("amountOfQuestions").value;
             const file = fileInput.files[0];
             const modelSelection = document.getElementById("select_model").value;
 
@@ -222,13 +231,17 @@
                 alert("Please upload a file");
                 return;
             }
+            else if (!numberOfQuestions){
+                alert("Please give the number of questions");
+                return;
+            }
             else if (!modelSelection){
                 alert("Please select a model");
                 return;
             }
             else {
                 section.innerHTML = "Generating Quiz...";
-                await generateQuiz(modelSelection,questionSetName);
+                await generateQuiz(modelSelection,numberOfQuestions,questionSetName);
                 section.innerHTML = "Quiz Successfully Generated!...";
             }
     });
