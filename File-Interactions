@@ -19,8 +19,3 @@ Guide of how each of the relevent induvidual pages directly interact with eachot
 
 5. Website-Backend.py - python that responsible for connecting all the hardware and software together, connected to Website-Homepage, Website-Quiz, Website-Settings, gpio-controller and game.py
 
-
-
-
-EVERYTHING IN BIN USED?? e.g activate.csh, pip, tqdm...
-2.
