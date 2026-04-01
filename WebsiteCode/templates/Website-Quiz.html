@@ -415,9 +415,19 @@ async function sendButtonPress(index) {
 <script>
     // Setup Quiz Variables
         // SET Timer Variables
-        var time = 5; // Max duration of timer
-        const TIMER = time; // Reset Value
+        var time = 5;
+        var TIMER = 10;
+
+        fetch("/getTimer")
+        .then(res => res.json())
+        .then(data => {
+        time = data.timer;
+        TIMER = data.timer;
+        });
+
         var Timer =  null; // Timer object (to keep track of the timer)
+
+
 
         // SET Quiz Variables
         var currentQuestionIndex = 0;
