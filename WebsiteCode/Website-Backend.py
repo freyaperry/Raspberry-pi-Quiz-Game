@@ -1,5 +1,5 @@
 # Flask Imports
-from flask import Flask
+from flask import Flask, redirect
 from flask import jsonify
 from flask import request
 from flask import render_template as render
@@ -28,6 +28,28 @@ settings = {
     "timer" : 60
 }
 
+# @app.route("/settings")
+# def settingsPage():
+#     return render("Website-Settings.html", timer=settings["timer"])
+
+# @app.route("/saveSettings", methods=["POST"])
+# def saveSettings():
+#     global settings
+#     timer = request.form.get("timer")
+#
+#     if timer:
+#         settings["timer"] = int(timer)
+#
+#     return redirect("/settings")
+
+@app.route("/editQuestionSets")
+def editQuestionSets():
+    return render("Website-Edit-Question-Sets.html")
+
+settings = {
+    "timer" : 60
+}
+
 @app.route("/settings",)
 def settingsPage():
     return render("Website-Settings.html", timer=settings["timer"])
@@ -50,7 +72,11 @@ from google import genai as geminiAI
 from pydantic import BaseModel, Field
 from typing import List
 
-client = geminiAI.Client(api_key=os.getenv("GEMINI_API_KEY"))
+try:
+    client = geminiAI.Client(api_key=os.getenv("GEMINI_API_KEY"))
+except:
+    print("Please Configure a Gemini API Key")
+
 
 class Question(BaseModel):
     question: str = Field(description="The question being asked")
