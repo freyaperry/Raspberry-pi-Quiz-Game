@@ -22,4 +22,20 @@ body {
     overflow: hidden;
 }
 
+/* Quiz Button Style */
+   .individual_Questions {
+    width: 900px;
+    height: 300px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.2s;
+    white-space: pre-line;
+
+    /* overflow property */
+    overflow: hidden;
+}
+
 /* Next Button Style */
