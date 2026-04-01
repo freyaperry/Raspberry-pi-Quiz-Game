@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify, render_template, redirect
+from flask import Flask, request, jsonify, render_template, redirect, session
 import os
 import threading
 import time
@@ -78,7 +78,7 @@ def home():
 
 @app.route("/quizPage")
 def quiz():
-    return render_template("Website-Quiz.html")
+    return render_template("Website-Quiz.html", timer=quiz_state["timer"])
 
 @app.route("/getQuizData")
 def get_quiz_data():
@@ -121,11 +121,13 @@ def settings():
 def save_settings():
     quiz_state["timer"] = int(request.form.get("timer", 5)) #,5?
     print(f"[SETTINGS] Timer set to {quiz_state['timer']}")
-    return redirect("/settingsPage")
+    return redirect("/quizPage")
 
 @app.route("/getTimer")
 def get_timer():
     return jsonify({"timer": quiz_state["timer"]})
+
+
 
 # --- Physical button thread (Pi only) ---
 def gpio_loop():

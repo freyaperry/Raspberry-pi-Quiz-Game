@@ -308,10 +308,10 @@
     // INITIALISE QUIZ ========================================
 
     async function initQuiz(selectedQuizId,modelSelection,questionSetName){
-        const timerRes = await fetch("/getTimer");
-        const timerData = await timerRes.json();
-        time = timerData.timer;
-        TIMER = timerData.timer;
+        //const timerRes = await fetch("/getTimer");
+        //const timerData = await timerRes.json();
+        //time = timerData.timer;
+        //TIMER = timerData.timer;
 
         await fetch('/resetQuiz', { method: 'POST' });
         // SETUP Quiz Elements (as required)
