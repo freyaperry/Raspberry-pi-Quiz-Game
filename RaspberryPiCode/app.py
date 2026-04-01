@@ -18,7 +18,7 @@ quiz_state = {
     "current_index": 0,
     "waiting_for_answer": False,
     "last_result": None,
-    "physical_press": None
+    "physical_press": None,
     "timer": 5
 }
 
