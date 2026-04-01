@@ -1,3 +1,4 @@
+#main.py
 from game import ask_question, questions
 
 score = 0

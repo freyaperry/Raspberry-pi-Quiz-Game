@@ -1,3 +1,4 @@
+#app.py
 from flask import Flask, request, jsonify, render_template, redirect, session
 import os
 import threading
@@ -100,9 +101,6 @@ def press():
 def get_latest_press():
     return jsonify({"last_press": quiz_state["last_result"]})
 
-@app.route("/getTimer")
-def get_timer():
-    return jsonify({"timer": quiz_state["timer"]})
 
 # NEW: resets quiz state when a new quiz starts
 @app.route("/resetQuiz", methods=["POST"])
@@ -123,9 +121,22 @@ def settings():
 
 @app.route("/saveSettings", methods=["POST"])
 def save_settings():
-    quiz_state["timer"] = int(request.form.get("timer", 5)) #,5?
-    print(f"[SETTINGS] Timer set to {quiz_state['timer']}") #timer?
+    try:
+        t = int(request.form.get("timer", 5))
+    except (TypeError, ValueError):
+        t = 5
+    t = max(1, min(60, t))
+    quiz_state["timer"] = t
+    print(f"[SETTINGS] Timer set to {quiz_state['timer']}")
     return redirect("/quizPage")
+
+    #quiz_state["timer"] = int(request.form.get("timer", 5)) #,5?
+    #print(f"[SETTINGS] Timer set to {quiz_state['timer']}") #timer?
+    #return redirect("/quizPage")
+
+@app.route("/getTimer")
+def get_timer():
+    return jsonify({"timer": quiz_state["timer"]})
 
 
 

@@ -1,3 +1,4 @@
+#website-backend.py
 # Flask Imports
 from flask import Flask, redirect
 from flask import jsonify
@@ -24,9 +25,7 @@ def homePage():
 def quizPage():
     return render("Website-Quiz.html")
 
-settings = {
-    "timer" : 60
-}
+
 
 # @app.route("/settings")
 # def settingsPage():
@@ -63,8 +62,6 @@ def saveSettings():
         settings["timer"] = int(timer)
 
     return redirect("/settings")
-
-
 
 
 # Gemini API

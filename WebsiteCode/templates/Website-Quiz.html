@@ -1,3 +1,4 @@
+<!--Website-Quiz.html-->
 <!DOCTYPE html>
 <html lang="en">
 
@@ -183,8 +184,21 @@
         loadingText.style.display = "none";
     }
 
+
 </script>
+
+<script>
+  // Inject server timer into the global used by existing code
+  window.TIMER = {{ timer|default(10) }};
+  // Update visible element immediately if present
+  const ct = document.getElementById('countdown_timer');
+  if (ct) ct.textContent = `Timer Length: ${window.TIMER}s`;
+</script>
+
+
 <!-- Functions ======================================== -->
+
+
 <script>
     // QUESTION + BUTTON TEXT  ========================================
 
@@ -261,6 +275,8 @@
             updateAnswersText(currentQuestionIndex);
             quiz_state = "question";
             updateQuiz();
+
+
             setNewTimer();
         }
         else {
@@ -282,7 +298,7 @@
         }
 
         // Sets a new timer
-        time = TIMER;
+        time = window.TIMER;
         countdownTimer.textContent = time;
 
         Timer = setInterval(function() {
@@ -312,13 +328,13 @@
             const timerRes = await fetch("/getTimer");
             const timerData = await timerRes.json();
 
-            if (timerData.timer) {
-                TIMER = timerData.timer;
-                time = TIMER;
-            }
+            if (timerData && timerData.timer) {
+                window.TIMER = Math.max(1, Math.min(60, parseInt(timerData.timer, 10) || 10));
+                time = window.TIMER;
+                console.log("Timer LOADED (initQuiz):", window.TIMER);
+}
 
 
-            console.log("Timer LOADED:", TIMER); //debug
         } catch (err) {
             console.log("Timer load failed, using defult:", TIMER);
         }
@@ -430,21 +446,17 @@ async function sendButtonPress(index) {
 
 </script>
 
+
+
 <!-- Main ======================================== -->
 <script>
     // Setup Quiz Variables
         // SET Timer Variables
-        var TIMER = 10;
-        var time = TIMER;
-
-        //fetch("/getTimer")
-        //.then(res => res.json())
-        //.then(data => {
-        //time = data.timer;
-        //TIMER = data.timer;
-        //});
-
-        var Timer =  null; // Timer object (to keep track of the timer)
+        // Ensure a single authoritative timer value on window
+        if (typeof window.TIMER === 'undefined') {
+            window.TIMER = 10; // fallback default
+        }
+        var Timer = null; // Timer object (to keep track of the timer)
 
 
 
