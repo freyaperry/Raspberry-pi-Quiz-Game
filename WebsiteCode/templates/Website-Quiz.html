@@ -24,7 +24,7 @@
         <!-- Timer Length -->
         <div id="settings_timer_length">
             <!-- (in seconds) Integer Value between 5-60 -->
-            <p> Timer Length in seconds: {{ timer }}</p>
+            <p> Timer Length in seconds: </p>
         </div>
     </div>
 
@@ -418,19 +418,10 @@ async function sendButtonPress(index) {
 
 <!-- Main ======================================== -->
 <script>
-    var TIMER = {{ timer  }};
-    var time = TIMER;
-    var Timer = null;
-
-    var currentQuestionIndex = 0;
-    var quiz_state = "question";
-
-    displaySettingPage();
-    runSettingpage();
-
     // Setup Quiz Variables
         // SET Timer Variables
-
+        var time = 5;
+        var TIMER = 10;
 
         //fetch("/getTimer")
         //.then(res => res.json())
@@ -439,16 +430,17 @@ async function sendButtonPress(index) {
         //TIMER = data.timer;
         //});
 
+        var Timer =  null; // Timer object (to keep track of the timer)
 
 
 
         // SET Quiz Variables
-      //  var currentQuestionIndex = 0;
-       // var quiz_state = "question";
+        var currentQuestionIndex = 0;
+        var quiz_state = "question";
 
         // Start Quiz
-        //displaySettingPage();
-        //runSettingPage();
+        displaySettingPage();
+        runSettingPage();
 </script>
 
 </html>
