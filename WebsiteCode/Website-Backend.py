@@ -1,5 +1,5 @@
 # Flask Imports
-from flask import Flask
+from flask import Flask, redirect
 from flask import jsonify
 from flask import request
 from flask import render_template as render
@@ -23,6 +23,24 @@ def homePage():
 @app.route("/quizPage")
 def quizPage():
     return render("Website-Quiz.html")
+
+settings = {
+    "timer" : 60
+}
+
+@app.route("/settings",)
+def settingsPage():
+    return render("Website-Settings.html", timer=settings["timer"])
+
+@app.route("/saveSettings", methods=["POST"])
+def saveSettings():
+    global settings
+    timer = request.form.get("timer")
+
+    if timer:
+        settings["timer"] = int(timer)
+
+    return redirect("/settings")
 
 @app.route("/editQuestionSets")
 def editQuestionSets():
