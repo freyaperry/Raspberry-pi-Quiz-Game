@@ -308,6 +308,11 @@
     // INITIALISE QUIZ ========================================
 
     async function initQuiz(selectedQuizId,modelSelection,questionSetName){
+        const timerRes = await fetch("/getTimer");
+        const timerData = await timerRes.json();
+        time = timerData.timer;
+        TIMER = timerData.timer;
+
         await fetch('/resetQuiz', { method: 'POST' });
         // SETUP Quiz Elements (as required)
         setUpButtonElements(greenButton,yellowButton,redButton,blueButton,nextButton);
@@ -418,12 +423,12 @@ async function sendButtonPress(index) {
         var time = 5;
         var TIMER = 10;
 
-        fetch("/getTimer")
-        .then(res => res.json())
-        .then(data => {
-        time = data.timer;
-        TIMER = data.timer;
-        });
+        //fetch("/getTimer")
+        //.then(res => res.json())
+        //.then(data => {
+        //time = data.timer;
+        //TIMER = data.timer;
+        //});
 
         var Timer =  null; // Timer object (to keep track of the timer)
 
