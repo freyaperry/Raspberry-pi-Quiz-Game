@@ -308,17 +308,31 @@
     // INITIALISE QUIZ ========================================
 
     async function initQuiz(selectedQuizId,modelSelection,questionSetName){
-        //const timerRes = await fetch("/getTimer");
-        //const timerData = await timerRes.json();
-        //time = timerData.timer;
-        //TIMER = timerData.timer;
+        try {
+            const timerRes = await fetch("/getTimer");
+            const timerData = await timerRes.json();
+
+            if (timerData.timer) {
+                TIMER = timerData.timer;
+                time = TIMER;
+            }
+
+
+            console.log("Timer LOADED:", TIMER); //debug
+        } catch (err) {
+            console.log("Timer load failed, using defult:", TIMER);
+        }
 
         await fetch('/resetQuiz', { method: 'POST' });
         // SETUP Quiz Elements (as required)
         setUpButtonElements(greenButton,yellowButton,redButton,blueButton,nextButton);
         // WAIT for Quiz data
-        var question_data = await loadQuizDB(selectedQuizId);
+
+
+        const question_data = await loadQuizDB(selectedQuizId);
         setQuiz(question_data)
+
+
         // Start Quiz
         removeLoadingScreen();
         showQuestion();
@@ -420,8 +434,8 @@ async function sendButtonPress(index) {
 <script>
     // Setup Quiz Variables
         // SET Timer Variables
-        var time = 5;
         var TIMER = 10;
+        var time = TIMER;
 
         //fetch("/getTimer")
         //.then(res => res.json())

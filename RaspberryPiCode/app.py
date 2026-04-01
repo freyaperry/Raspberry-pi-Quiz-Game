@@ -100,6 +100,10 @@ def press():
 def get_latest_press():
     return jsonify({"last_press": quiz_state["last_result"]})
 
+@app.route("/getTimer")
+def get_timer():
+    return jsonify({"timer": quiz_state["timer"]})
+
 # NEW: resets quiz state when a new quiz starts
 @app.route("/resetQuiz", methods=["POST"])
 def reset_quiz():
@@ -120,12 +124,10 @@ def settings():
 @app.route("/saveSettings", methods=["POST"])
 def save_settings():
     quiz_state["timer"] = int(request.form.get("timer", 5)) #,5?
-    print(f"[SETTINGS] Timer set to {quiz_state['timer']}")
+    print(f"[SETTINGS] Timer set to {quiz_state['timer']}") #timer?
     return redirect("/quizPage")
 
-@app.route("/getTimer")
-def get_timer():
-    return jsonify({"timer": quiz_state["timer"]})
+
 
 
 
