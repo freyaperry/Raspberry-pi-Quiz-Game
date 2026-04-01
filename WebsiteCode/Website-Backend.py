@@ -28,19 +28,19 @@ settings = {
     "timer" : 60
 }
 
-@app.route("/settings",)
-def settingsPage():
-    return render("Website-Settings.html", timer=settings["timer"])
+# @app.route("/settings")
+# def settingsPage():
+#     return render("Website-Settings.html", timer=settings["timer"])
 
-@app.route("/saveSettings", methods=["POST"])
-def saveSettings():
-    global settings
-    timer = request.form.get("timer")
-
-    if timer:
-        settings["timer"] = int(timer)
-
-    return redirect("/settings")
+# @app.route("/saveSettings", methods=["POST"])
+# def saveSettings():
+#     global settings
+#     timer = request.form.get("timer")
+#
+#     if timer:
+#         settings["timer"] = int(timer)
+#
+#     return redirect("/settings")
 
 @app.route("/editQuestionSets")
 def editQuestionSets():
