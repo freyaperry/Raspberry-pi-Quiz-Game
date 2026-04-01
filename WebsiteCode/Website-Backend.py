@@ -28,20 +28,6 @@ settings = {
     "timer" : 60
 }
 
-# @app.route("/settings")
-# def settingsPage():
-#     return render("Website-Settings.html", timer=settings["timer"])
-
-# @app.route("/saveSettings", methods=["POST"])
-# def saveSettings():
-#     global settings
-#     timer = request.form.get("timer")
-#
-#     if timer:
-#         settings["timer"] = int(timer)
-#
-#     return redirect("/settings")
-
 @app.route("/editQuestionSets")
 def editQuestionSets():
     return render("Website-Edit-Question-Sets.html")
@@ -92,26 +78,20 @@ def generateQuiz(modelSelection):
     # file validation
     if "file" not in request.files:
         return jsonify({"error": "No file uploaded"}), 400
-
     uploaded_file = request.files["file"]
     quiz_name = request.form.get("quiz_name")
-
     if not quiz_name:
         quiz_name = "Untitled Quiz"
-
     if uploaded_file.filename == "":
         return jsonify({"error": "No file uploaded"}), 400
-
     if not uploaded_file.filename.lower().endswith(".pdf"):
         return jsonify({"error": "Only PDF files allowed"}), 400
 
     # file is now validated
-
     # temporarily store this on computer so it can be easily used by flask
     with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as temp_file:
         uploaded_file.save(temp_file.name)
         temp_path = temp_file.name
-
     # extract text from the PDF
     reader = PdfReader(temp_path)
     pdf_text = ""
@@ -119,11 +99,14 @@ def generateQuiz(modelSelection):
         pdf_text += page.extract_text()
     os.remove(temp_path)
 
+    print("PDF TEXT")
+
     prompt = f""" Extract 5 Quiz Questions from the following text alongside one correct corresponding Quiz answer and 3 incorrect Quiz answers. Provide an explanation of the correct answer. 
     Do not use phrases such as "The text states that".
     
     {pdf_text} 
 """
+    print("generating quiz")
     response = client.models.generate_content(
         model=modelSelection,
         contents=prompt,
@@ -132,13 +115,10 @@ def generateQuiz(modelSelection):
             "response_json_schema": Quiz.model_json_schema(),
         },
     )
-
     quiz = Quiz.model_validate_json(response.text)
     print(quiz)
-
     # Saves Question set to Database
     save_to_database(quiz_name,quiz.model_dump())
-
     return jsonify(quiz.model_dump())
 
 from elevenlabs import ElevenLabs, stream
