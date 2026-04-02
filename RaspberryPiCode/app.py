@@ -121,7 +121,7 @@ def settings():
 
 @app.route("/saveSettings", methods=["POST"])
 def save_settings():
-    try:
+    '''try:
         t = int(request.form.get("timer", 10))
     except (TypeError, ValueError):
         t = 10
@@ -129,14 +129,15 @@ def save_settings():
     quiz_state["timer"] = t
     print(f"[SETTINGS] Timer set to {quiz_state['timer']}")
     return redirect("/quizPage")
+    '''
 
-    #quiz_state["timer"] = int(request.form.get("timer", 5)) #,5?
-    #print(f"[SETTINGS] Timer set to {quiz_state['timer']}") #timer?
-    #return redirect("/quizPage")
+    quiz_state["timer"] = int(request.form.get("timer", 5)) #,5?
+    print(f"[SETTINGS] Timer set to {quiz_state['timer']}") #timer?
+    return redirect("/quizPage")
 
-@app.route("/getTimer")
-def get_timer():
-    return jsonify({"timer": quiz_state["timer"]})
+#@app.route("/getTimer")
+#def get_timer():
+#    return jsonify({"timer": quiz_state["timer"]})
 
 
 
