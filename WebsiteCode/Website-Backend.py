@@ -70,6 +70,11 @@ class Question(BaseModel):
 class Quiz(BaseModel):
     questions: List[Question]
 
+#timer WORKS!!!!!
+@app.route("/getTimer")
+def getTimer():
+    return jsonify({"timer": settings["timer"] })
+
 @app.route("/geminiApi/<string:modelSelection>/<int:numberOfQuestions>",methods=["POST"])
 def generateQuiz(modelSelection,numberOfQuestions):
     # file validation
@@ -173,6 +178,8 @@ def get_all_quizzes():
 @app.route("/getQuiz/<int:quiz_id>")
 def get_quiz(quiz_id):
     DBcommunications = get_database()
+
+
 
     row = DBcommunications.execute(
         "SELECT data FROM quizzes WHERE id = ?",

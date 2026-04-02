@@ -1,5 +1,5 @@
 #app.py
-from flask import Flask, request, jsonify, render_template, redirect, session
+from flask import Flask, request, jsonify, render_template, redirect
 import os
 import threading
 import time
@@ -20,7 +20,7 @@ quiz_state = {
     "waiting_for_answer": False,
     "last_result": None,
     "physical_press": None,
-    "timer": 5
+    "timer": 10
 }
 
 questions = [
@@ -122,9 +122,9 @@ def settings():
 @app.route("/saveSettings", methods=["POST"])
 def save_settings():
     try:
-        t = int(request.form.get("timer", 5))
+        t = int(request.form.get("timer", 10))
     except (TypeError, ValueError):
-        t = 5
+        t = 10
     t = max(1, min(60, t))
     quiz_state["timer"] = t
     print(f"[SETTINGS] Timer set to {quiz_state['timer']}")
